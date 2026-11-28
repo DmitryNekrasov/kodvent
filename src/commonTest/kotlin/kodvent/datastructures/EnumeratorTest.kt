@@ -12,17 +12,10 @@ import kotlin.test.assertTrue
 class EnumeratorTest {
 
     @Test
-    fun `new elements get the numbers from 0 in the order they come`() {
-        val enumerator = Enumerator<String>()
-
-        assertEquals(listOf(0, 1, 2, 3), listOf("d", "a", "c", "b").map { enumerator[it] })
-    }
-
-    @Test
-    fun `a repeated element keeps its number and takes no new one`() {
+    fun `an element gets the next number when it first comes and keeps it afterwards`() {
         val enumerator = Enumerator<Char>()
 
-        assertEquals(listOf(0, 1, 0, 0, 2, 1, 3, 2), "abaacbdc".map { enumerator[it] })
+        assertEquals(listOf(0, 1, 0, 0, 2, 1, 3, 2), "dbddabca".map { enumerator[it] })
     }
 
     @Test

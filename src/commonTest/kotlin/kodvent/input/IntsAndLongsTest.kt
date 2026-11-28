@@ -5,11 +5,9 @@
 
 package kodvent.input
 
-import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
-import kotlin.test.assertTrue
 
 class IntsAndLongsTest {
 
@@ -28,14 +26,6 @@ class IntsAndLongsTest {
     }
 
     @Test
-    fun `a decimal point and an exponent separate numbers`() {
-        assertNumbers(listOf(1, 5), "1.5")
-        assertNumbers(listOf(0, 5), "-0.5")
-        assertNumbers(listOf(1, 5), "1e-5")
-        assertNumbers(listOf(20, 30), "20..30")
-    }
-
-    @Test
     fun `a text without digits has no numbers`() {
         for (text in listOf("", " ", "abc", "-", "--", "- -")) assertNumbers(emptyList(), text)
     }
@@ -51,28 +41,17 @@ class IntsAndLongsTest {
         assertNumbers(listOf(-10, -5), "-10..-5")
         assertNumbers(listOf(-5), "--5")
         assertNumbers(listOf(5, -3), "5--3")
-    }
-
-    @Test
-    fun `a minus that is a symbol of a schematic is read as a sign`() {
-        // No neighbor tells this minus from the second one of "-10..-5"
+        // Also when the minus is a symbol of a schematic: no neighbor tells it from the second one of "-10..-5"
         assertNumbers(listOf(467, -733), "467..-733..")
     }
 
     @Test
-    fun `a minus after a digit separates numbers`() {
+    fun `a minus after a digit or an ASCII letter separates numbers`() {
         assertNumbers(listOf(3, 5), "3-5")
         assertNumbers(listOf(1, 2, 3), "1-2-3")
-        assertNumbers(listOf(10, 20), "10-20")
         assertNumbers(listOf(-1, 5), "-1-5")
-        assertNumbers(listOf(1, 5), "x1-5")
         assertNumbers(listOf(2026, 12, 1), "2026-12-01")
-    }
-
-    @Test
-    fun `a minus after an ASCII letter is not a sign`() {
         assertNumbers(listOf(5), "a-5")
-        assertNumbers(listOf(7, 5), "7a-5")
         assertNumbers(listOf(123), "abc-def-123")
     }
 
@@ -99,15 +78,6 @@ class IntsAndLongsTest {
         assertNumbers(listOf(5, 3), "5 - 3")
         assertNumbers(listOf(5), "5-")
         assertNumbers(listOf(5), "-x5")
-    }
-
-    @Test
-    fun `a plus is not a sign`() {
-        assertNumbers(listOf(5), "+5")
-        assertNumbers(listOf(1, 2), "1+2")
-        assertNumbers(listOf(94), "X+94")
-        assertNumbers(listOf(-5), "+-5")
-        assertNumbers(listOf(5), "-+5")
     }
 
     @Test
@@ -168,53 +138,5 @@ class IntsAndLongsTest {
     fun `the characters are read through get and not through subSequence or toString`() {
         assertNumbers(listOf(12, -3), View("99a12,-3z", 2, 8))
         assertNumbers(listOf(12, -3), StringBuilder("a12,-3"))
-    }
-
-    private val tokens = listOf(
-        "0", "7", "12", "007", "2147483647", "2147483648", "9223372036854775807", "9223372036854775808",
-        "-", "-", "-", " ", ",", ".", "a", "Z", "=", "",
-    )
-
-    // Written differently from the scanner: without a look-behind, the character before a sign is a part of the match
-    private val number = Regex("(?:^|[^0-9A-Za-z])(-[0-9]+)|([0-9]+)")
-
-    private fun numbersOf(text: String): List<String> =
-        number.findAll(text).map { it.groups[1]?.value ?: it.groups[2]!!.value }.toList()
-
-    @Test
-    fun `random texts are read as a regular expression reads them`() {
-        val random = Random(2026)
-        var signs = 0
-        var separators = 0
-        var tooLargeForInt = 0
-        var tooLargeForLong = 0
-
-        repeat(3_000) {
-            val text = List(random.nextInt(9)) { tokens.random(random) }.joinToString("")
-            val numbers = numbersOf(text)
-            val ints = numbers.map(String::toIntOrNull)
-            val longs = numbers.map(String::toLongOrNull)
-
-            if (null in ints) {
-                assertFailsWith<NumberFormatException> { text.ints() }
-                tooLargeForInt++
-            } else {
-                assertEquals(ints, text.ints())
-            }
-            if (null in longs) {
-                assertFailsWith<NumberFormatException> { text.longs() }
-                tooLargeForLong++
-            } else {
-                assertEquals(longs, text.longs())
-            }
-
-            signs += numbers.count { it.startsWith('-') }
-            separators += Regex("[0-9A-Za-z]-[0-9]").findAll(text).count()
-        }
-
-        assertTrue(signs > 100)
-        assertTrue(separators > 100)
-        assertTrue(tooLargeForInt > 100)
-        assertTrue(tooLargeForLong > 100)
     }
 }

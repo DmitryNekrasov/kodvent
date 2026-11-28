@@ -1,6 +1,6 @@
 # Module kodvent
 
-Kodvent is a Kotlin Multiplatform library for [Advent of Code](https://adventofcode.com/) and competitive programming. It has grids, breadth-first search and Dijkstra's algorithm, a heap, a disjoint set union, a segment tree and an enumerator, binary and ternary search, and functions for reading numbers from the input, number theory and string matching. All of it is common Kotlin with no dependencies, so it works on JVM, JS, Wasm and Native.
+Kodvent is a Kotlin Multiplatform library for [Advent of Code](https://adventofcode.com/) and competitive programming. It has grids, breadth-first search and Dijkstra's algorithm, a heap, a disjoint set union, a segment tree and an enumerator, binary and ternary search, and functions for parsing the input, number theory and string matching. All of it is common Kotlin with no dependencies, so it works on JVM, JS, Wasm and Native.
 
 A solution of a puzzle usually starts with code that is not about the puzzle: bounds checks around a map, a table of 4 offsets, a queue for a search, a priority queue, which common Kotlin does not have. With kodvent this code is already written and tested, and the solution keeps only the logic of the puzzle. The sections below describe each package with examples. For grids, [bfs][kodvent.graph.bfs] and [dijkstra][kodvent.graph.dijkstra] they also show real solutions from Advent of Code, as they were written without the library and as they look with it.
 
@@ -457,10 +457,13 @@ A state is a position with a direction, so the data class replaces the numbering
 
 ## Input
 
-The [kodvent.input] package reads the numbers of an input line. [ints][kodvent.input.ints] returns every integer of a line, whatever stands between them, and [longs][kodvent.input.longs] is for numbers that do not fit in an `Int`.
+The [kodvent.input] package helps to parse the input. [sections][kodvent.input.sections] splits the lines at the empty ones, [ints][kodvent.input.ints] returns every integer of a line, whatever stands between them, and [longs][kodvent.input.longs] is for numbers that do not fit in an `Int`.
 
 ```kotlin
 import kodvent.input.*
+
+// input: List<String>, where an empty line stands between the rules and the updates
+val (rules, updates) = input.sections()
 
 "p=2,7 v=-3,5".ints()  // [2, 7, -3, 5]
 
@@ -472,6 +475,9 @@ val (count, from, to) = line.ints()
 "2026-12-01".ints()  // [2026, 12, 1]
 
 "812 -45000000000".longs()  // [812, -45000000000]
+
+// The numbers of every section
+val numbers = input.sections().map { section -> section.flatMap { it.ints() } }
 ```
 
 ## Data structures
@@ -677,7 +683,7 @@ Rectangular grids for puzzle maps: a read-only [Grid] and a [MutableGrid], whose
 
 # Package kodvent.input
 
-[ints] and [longs], which return every integer written in a line of the input.
+[sections], which splits the lines of the input at the empty ones, and [ints] and [longs], which return every integer written in a line.
 
 # Package kodvent.math
 

@@ -158,6 +158,7 @@ final fun (kodvent.grid/Grid<*>).kodvent.grid/ray(kodvent.grid/Position, kodvent
 final fun (kodvent.grid/Position).kodvent.grid/wrap(kodvent.grid/Grid<*>): kodvent.grid/Position // kodvent.grid/wrap|wrap@kodvent.grid.Position(kodvent.grid.Grid<*>){}[0]
 final fun (kotlin.collections/List<kotlin/CharSequence>).kodvent.grid/toGrid(): kodvent.grid/Grid<kotlin/Char> // kodvent.grid/toGrid|toGrid@kotlin.collections.List<kotlin.CharSequence>(){}[0]
 final fun (kotlin.collections/List<kotlin/CharSequence>).kodvent.grid/toMutableGrid(): kodvent.grid/MutableGrid<kotlin/Char> // kodvent.grid/toMutableGrid|toMutableGrid@kotlin.collections.List<kotlin.CharSequence>(){}[0]
+final fun (kotlin.collections/List<kotlin/String>).kodvent.input/sections(): kotlin.collections/List<kotlin.collections/List<kotlin/String>> // kodvent.input/sections|sections@kotlin.collections.List<kotlin.String>(){}[0]
 final fun (kotlin/Char).kodvent.grid/toDirection(): kodvent.grid/Direction // kodvent.grid/toDirection|toDirection@kotlin.Char(){}[0]
 final fun (kotlin/Char).kodvent.grid/toDirectionOrNull(): kodvent.grid/Direction? // kodvent.grid/toDirectionOrNull|toDirectionOrNull@kotlin.Char(){}[0]
 final fun (kotlin/CharSequence).kodvent.input/ints(): kotlin.collections/List<kotlin/Int> // kodvent.input/ints|ints@kotlin.CharSequence(){}[0]

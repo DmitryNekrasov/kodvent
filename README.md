@@ -58,7 +58,7 @@ These are 16 lines of code, and the solution without the library takes 108. The 
 |---------|---------|-------------|------------|
 | **Grid** | `kodvent.grid` | `Grid` / `MutableGrid` addressed by `Position(x, y)` or `grid[x, y]`, `Direction` and `Direction8`, `toGrid()` parsing, `neighbors`, `ray`, rotation, wrap-around | $O(1)$ cell access |
 | **Graph Search** | `kodvent.graph` | `bfs` and `dijkstra` over any state with a `neighbors` lambda, from one start or several, giving the distance to every reachable state | $O(V + E)$ and $O((V + E) \log (V + E))$ |
-| **Input** | `kodvent.input` | `ints()` and `longs()`: every integer of an input line, whatever stands between them, negative ones included | $O(n)$ |
+| **Input** | `kodvent.input` | `sections()` splits the input lines at the empty ones, `ints()` and `longs()` return every integer of a line, whatever stands between them, negative ones included | $O(n)$ |
 | **Heap** | `kodvent.datastructures` | Binary min-heap with any `Comparator`: `push`, `pop`, `peek`, `replace`, `…OrNull` variants, `toHeap()` in $O(n)$ | $O(\log n)$ push/pop |
 | **Disjoint Set Union** | `kodvent.datastructures` | `find`, `union`, `connected`, `count` with path compression + union by rank, `isolate` in $O(n)$ | $O(\alpha(n))$ amortized |
 | **Segment Tree** | `kodvent.datastructures` | Range queries (`sum`, `min`, `max`, `gcd`, …) and point updates with `tree[i, j]` syntax | $O(\log n)$ query/update |
@@ -69,7 +69,7 @@ These are 16 lines of code, and the solution without the library takes 108. The 
 | **String Algorithms** | `kodvent.strings` | KMP prefix function, `allIndicesOf` for pattern matching, generic sequence support | $O(n + m)$ |
 | **Map Counters** | `kodvent.collections` | `MutableMap<T, Int>.increment` / `decrement` for frequency maps | $O(1)$ |
 
-`ints`, `longs` and `Enumerator` are not released yet, they will be available in the next version.
+`sections`, `ints`, `longs` and `Enumerator` are not released yet, they will be available in the next version.
 
 For full API details and parameter descriptions, see the [KDoc reference](https://dmitrynekrasov.github.io/kodvent/).
 
@@ -157,7 +157,8 @@ val walls = grid.neighbors8(start).count { grid[it] == '#' }
 val steps = bfs(start) { p -> grid.neighbors(p).filter { grid[it] != '#' } }
 val costs = dijkstra(0) { vertex -> edges[vertex] }  // edges[vertex]: pairs of next vertex to cost
 
-// The numbers of an input line
+// The sections of the input and the numbers of a line
+val (rules, updates) = input.sections()  // 2 parts with an empty line between them
 val (x, y, dx, dy) = "p=2,7 v=-3,5".ints()  // 2, 7, -3 and 5
 
 // Data structures

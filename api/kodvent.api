@@ -172,6 +172,10 @@ public final class kodvent/input/NumbersKt {
 	public static final fun longs (Ljava/lang/CharSequence;)Ljava/util/List;
 }
 
+public final class kodvent/input/SectionsKt {
+	public static final fun sections (Ljava/util/List;)Ljava/util/List;
+}
+
 public final class kodvent/math/FunctionsKt {
 	public static final fun gcd (II)I
 	public static final fun gcd (JJ)J

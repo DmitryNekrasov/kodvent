@@ -467,7 +467,7 @@ import kodvent.input.*
 // line: String, such as "move 3 from 1 to 2"
 val (count, from, to) = line.ints()
 
-// A minus after a digit or a letter is not a sign
+// A minus after a digit or an ASCII letter is not a sign
 "3-5,10-14".ints()  // [3, 5, 10, 14]
 "2026-12-01".ints()  // [2026, 12, 1]
 

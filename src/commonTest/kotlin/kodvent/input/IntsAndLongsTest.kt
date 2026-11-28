@@ -70,7 +70,7 @@ class IntsAndLongsTest {
     }
 
     @Test
-    fun `a minus after a letter is not a sign`() {
+    fun `a minus after an ASCII letter is not a sign`() {
         assertNumbers(listOf(5), "a-5")
         assertNumbers(listOf(7, 5), "7a-5")
         assertNumbers(listOf(123), "abc-def-123")

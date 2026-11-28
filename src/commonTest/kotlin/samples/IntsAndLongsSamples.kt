@@ -19,7 +19,7 @@ class IntsAndLongsSamples {
         val (count, from, to) = "move 3 from 1 to 2".ints()
         assertEquals(listOf(3, 1, 2), listOf(count, from, to))
 
-        // A minus after a digit or a letter is not a sign
+        // A minus after a digit or an ASCII letter is not a sign
         assertEquals(listOf(3, 5, 10, 14), "3-5,10-14".ints())
         assertEquals(listOf(2026, 12, 1), "2026-12-01".ints())
     }

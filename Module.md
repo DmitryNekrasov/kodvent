@@ -457,7 +457,7 @@ A state is a position with a direction, so the data class replaces the numbering
 
 ## Input
 
-The [kodvent.input] package helps to parse the input. [sections][kodvent.input.sections] splits the lines at the empty ones, [ints][kodvent.input.ints] returns every integer of a line, whatever stands between them, and [longs][kodvent.input.longs] is for numbers that do not fit in an `Int`.
+The [kodvent.input] package is for parsing the input. [sections][kodvent.input.sections] splits the lines at the empty ones, [ints][kodvent.input.ints] returns every integer of a line, whatever stands between them, and [longs][kodvent.input.longs] is for numbers that do not fit in an `Int`.
 
 ```kotlin
 import kodvent.input.*
@@ -472,7 +472,7 @@ val (count, from, to) = line.ints()
 
 // A minus after a digit or an ASCII letter is not a sign
 "3-5,10-14".ints()  // [3, 5, 10, 14]
-"2026-12-01".ints()  // [2026, 12, 1]
+"row-7 seat-12".ints()  // [7, 12]
 
 "812 -45000000000".longs()  // [812, -45000000000]
 

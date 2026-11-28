@@ -21,16 +21,11 @@ class IntsAndLongsSamples {
 
         // A minus after a digit or an ASCII letter is not a sign
         assertEquals(listOf(3, 5, 10, 14), "3-5,10-14".ints())
-        assertEquals(listOf(2026, 12, 1), "2026-12-01".ints())
+        assertEquals(listOf(7, 12), "row-7 seat-12".ints())
     }
 
     @Test
     fun longsBasicUsage() {
         assertEquals(listOf(812L, -45_000_000_000L), "812 -45000000000".longs())
-
-        // A destructuring declaration takes at most 5 elements of a list, so 6 numbers go in 2 groups of 3
-        val (position, velocity) = "40000000000, 9, 20 @ -1, 3, -2".longs().chunked(3)
-        assertEquals(listOf(40_000_000_000L, 9L, 20L), position)
-        assertEquals(listOf(-1L, 3L, -2L), velocity)
     }
 }

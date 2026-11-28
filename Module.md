@@ -1,6 +1,6 @@
 # Module kodvent
 
-Kodvent is a Kotlin Multiplatform library for [Advent of Code](https://adventofcode.com/) and competitive programming. It has grids, breadth-first search and Dijkstra's algorithm, a heap, a disjoint set union, a segment tree and an enumerator, binary and ternary search, and functions for number theory and string matching. All of it is common Kotlin with no dependencies, so it works on JVM, JS, Wasm and Native.
+Kodvent is a Kotlin Multiplatform library for [Advent of Code](https://adventofcode.com/) and competitive programming. It has grids, breadth-first search and Dijkstra's algorithm, a heap, a disjoint set union, a segment tree and an enumerator, binary and ternary search, and functions for reading numbers from the input, number theory and string matching. All of it is common Kotlin with no dependencies, so it works on JVM, JS, Wasm and Native.
 
 A solution of a puzzle usually starts with code that is not about the puzzle: bounds checks around a map, a table of 4 offsets, a queue for a search, a priority queue, which common Kotlin does not have. With kodvent this code is already written and tested, and the solution keeps only the logic of the puzzle. The sections below describe each package with examples. For grids, [bfs][kodvent.graph.bfs] and [dijkstra][kodvent.graph.dijkstra] they also show real solutions from Advent of Code, as they were written without the library and as they look with it.
 
@@ -455,6 +455,25 @@ fun solve(input: List<String>): Pair<Int, Int> {
 
 A state is a position with a direction, so the data class replaces the numbering of vertices, and the lambda replaces the graph that the original builds in advance. For part 2 the original keeps the lists of predecessors and walks them back from the end. [dijkstra][kodvent.graph.dijkstra] returns only costs, so the solution searches a second time, backwards from the 4 states on `E`. A state lies on a best path if its cost from the start plus its cost to the end is the lowest score. Of 108 lines of code 16 are left.
 
+## Input
+
+The [kodvent.input] package reads the numbers of an input line. [ints][kodvent.input.ints] returns every integer of a line, whatever stands between them, and [longs][kodvent.input.longs] is for numbers that do not fit in an `Int`.
+
+```kotlin
+import kodvent.input.*
+
+"p=2,7 v=-3,5".ints()  // [2, 7, -3, 5]
+
+// line: String, such as "move 3 from 1 to 2"
+val (count, from, to) = line.ints()
+
+// A minus after a digit or a letter is not a sign
+"3-5,10-14".ints()  // [3, 5, 10, 14]
+"2026-12-01".ints()  // [2026, 12, 1]
+
+"812 -45000000000".longs()  // [812, -45000000000]
+```
+
 ## Data structures
 
 The [kodvent.datastructures] package has a heap, a disjoint set union, a segment tree and an enumerator.
@@ -655,6 +674,10 @@ Shortest paths over states of any kind, where a lambda returns the neighbors of 
 # Package kodvent.grid
 
 Rectangular grids for puzzle maps: a read-only [Grid] and a [MutableGrid], whose cells are addressed by a [Position], and the directions of a step, [Direction] and [Direction8]. [toGrid] parses input lines, and there are functions for neighbors, rays, rotation and wrap-around.
+
+# Package kodvent.input
+
+[ints] and [longs], which return every integer written in a line of the input.
 
 # Package kodvent.math
 

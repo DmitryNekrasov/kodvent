@@ -69,13 +69,11 @@ These are 16 lines of code, and the solution without the library takes 108. The 
 | **String Algorithms** | `kodvent.strings` | KMP prefix function, `allIndicesOf` for pattern matching, generic sequence support | $O(n + m)$ |
 | **Map Counters** | `kodvent.collections` | `MutableMap<T, Int>.increment` / `decrement` for frequency maps | $O(1)$ |
 
-`sections`, `ints`, `longs` and `Enumerator` are not released yet, they will be available in the next version.
-
 For full API details and parameter descriptions, see the [KDoc reference](https://dmitrynekrasov.github.io/kodvent/).
 
 ## Installation
 
-Kodvent 0.4.0 requires Kotlin 2.4.0 or newer.
+Kodvent 0.4.1 requires Kotlin 2.4.0 or newer.
 
 Add the dependency to your project:
 
@@ -86,7 +84,7 @@ kotlin {
     sourceSets {
         commonMain {
             dependencies {
-                implementation("io.github.dmitrynekrasov:kodvent:0.4.0")
+                implementation("io.github.dmitrynekrasov:kodvent:0.4.1")
             }
         }
     }
@@ -97,7 +95,7 @@ kotlin {
 
 ```kotlin
 dependencies {
-    implementation("io.github.dmitrynekrasov:kodvent:0.4.0")
+    implementation("io.github.dmitrynekrasov:kodvent:0.4.1")
 }
 ```
 
@@ -105,7 +103,7 @@ dependencies {
 
 ```groovy
 dependencies {
-    implementation 'io.github.dmitrynekrasov:kodvent:0.4.0'
+    implementation 'io.github.dmitrynekrasov:kodvent:0.4.1'
 }
 ```
 
@@ -115,7 +113,7 @@ Declare the library in `gradle/libs.versions.toml`:
 
 ```toml
 [versions]
-kodvent = "0.4.0"
+kodvent = "0.4.1"
 
 [libraries]
 kodvent = { module = "io.github.dmitrynekrasov:kodvent", version.ref = "kodvent" }
@@ -129,7 +127,7 @@ Then use `libs.kodvent` in place of the coordinates in the snippets above, as in
 <dependency>
     <groupId>io.github.dmitrynekrasov</groupId>
     <artifactId>kodvent-jvm</artifactId>
-    <version>0.4.0</version>
+    <version>0.4.1</version>
 </dependency>
 ```
 

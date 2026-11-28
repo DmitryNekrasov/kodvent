@@ -121,13 +121,7 @@ kodvent = "0.4.0"
 kodvent = { module = "io.github.dmitrynekrasov:kodvent", version.ref = "kodvent" }
 ```
 
-Then use `libs.kodvent` in place of the coordinates:
-
-```kotlin
-dependencies {
-    implementation(libs.kodvent)
-}
-```
+Then use `libs.kodvent` in place of the coordinates in the snippets above, as in `implementation(libs.kodvent)`.
 
 ### Maven
 

@@ -75,7 +75,9 @@ For full API details and parameter descriptions, see the [KDoc reference](https:
 
 Kodvent 0.4.1 requires Kotlin 2.4.0 or newer.
 
-Add the dependency to your project:
+To start a new Advent of Code repository, use the [Advent of Code Kotlin Multiplatform Template](https://github.com/DmitryNekrasov/advent-of-code-kotlin-multiplatform-template). It already depends on kodvent, builds for the JVM and for the native target of the host, and has 12 scaffolded days with their tests.
+
+To use kodvent in an existing project, add the dependency:
 
 ### Kotlin Multiplatform
 

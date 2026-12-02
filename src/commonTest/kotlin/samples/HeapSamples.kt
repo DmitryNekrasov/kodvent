@@ -80,13 +80,14 @@ class HeapSamples {
 
     @Test
     fun replaceKeepsTheLargest() {
-        // The three largest: a min-heap of three, whose top is the smallest of them
+        // The third largest number after each new one: the top of a min-heap of the three largest
         val largest = listOf(5, 1, 9).toHeap()
-        for (number in listOf(4, 8, 2, 7)) {
+        val thirdLargest = listOf(4, 8, 2, 7).map { number ->
             if (number > largest.peek()) largest.replace(number)
+            largest.peek()
         }
 
-        assertEquals(listOf(7, 8, 9), largest.toSortedList())
+        assertEquals(listOf(4, 5, 5, 7), thirdLargest)
     }
 
     @Test

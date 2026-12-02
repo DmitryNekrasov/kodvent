@@ -14,7 +14,8 @@ package kodvent.datastructures
  * elements come out in no particular order.
  *
  * [push], [pop] and [replace] are O(log n), [peek] is O(1), and `toHeap()` builds a heap in O(n). For
- * shortest paths there is [kodvent.graph.dijkstra].
+ * shortest paths there is [kodvent.graph.dijkstra], and for the k largest elements of a collection
+ * [kodvent.collections.kLargest].
  *
  * A heap is not a collection: [toSortedList] is the way to see its elements, and two heaps are equal only
  * if they are the same object.

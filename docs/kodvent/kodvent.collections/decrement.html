@@ -43,7 +43,7 @@
         </button>
         <div class="navigation-controls--break ui-kit_mobile-only"></div>
         <div class="library-version" id="library-version">
-0.4.1        </div>
+0.4.2        </div>
         <div class="navigation-controls">
         <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
                 <button class="platform-tag platform-selector common-like" data-active="" aria-pressed="true"
@@ -108,13 +108,22 @@
   <div class="cover ">
     <h1 class="cover"><span><span>decrement</span></span></h1>
   </div>
-  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-ignorable-return-value/index.html"><span class="token annotation builtin">IgnorableReturnValue</span></a></div></div><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="decrement.html">T</a><span class="token operator">&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-mutable-map/index.html">MutableMap</a><span class="token operator">&lt;</span><a href="decrement.html">T</a><span class="token punctuation">, </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="decrement.html"><span class="token function">decrement</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="decrement.html">T</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="source-link-wrapper"><span class="source-link" data-element-type="source-link">(<a href="https://github.com/DmitryNekrasov/kodvent/tree/v0.4.1/src/commonMain/kotlin/kodvent/collections/MapExtensions.kt#L26">source</a>)</span></span></div><p class="paragraph">Decrements the count for <a href="decrement.html">key</a> by 1, removing it when the count drops to 0 or below. Returns <code class="lang-kotlin">true</code> if <a href="decrement.html">key</a> was present, <code class="lang-kotlin">false</code> otherwise.</p><h4 class="">Samples</h4><div class="sample-container"><pre><code class="monospace block lang-kotlin" theme="idea">val inventory = mutableMapOf(&quot;apple&quot; to 2, &quot;banana&quot; to 1)
+  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-ignorable-return-value/index.html"><span class="token annotation builtin">IgnorableReturnValue</span></a></div></div><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="decrement.html">T</a><span class="token operator">&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-mutable-map/index.html">MutableMap</a><span class="token operator">&lt;</span><a href="decrement.html">T</a><span class="token punctuation">, </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="decrement.html"><span class="token function">decrement</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="decrement.html">T</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="source-link-wrapper"><span class="source-link" data-element-type="source-link">(<a href="https://github.com/DmitryNekrasov/kodvent/tree/v0.4.2/src/commonMain/kotlin/kodvent/collections/MapExtensions.kt#L31">source</a>)</span></span></div><p class="paragraph">Decrements the count for <a href="decrement.html">key</a> by 1, removing it when the count drops to 0 or below. Returns <code class="lang-kotlin">true</code> if <a href="decrement.html">key</a> was present, <code class="lang-kotlin">false</code> otherwise.</p><h4 class="tableheader">See also</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="counts.html"><span><span>counts</span></span></a></div></span></div><div></div></div></div></div><h4 class="">Samples</h4><div class="sample-container"><pre><code class="monospace block lang-kotlin" theme="idea">val inventory = mutableMapOf(&quot;apple&quot; to 2, &quot;banana&quot; to 1)
 
 inventory.decrement(&quot;apple&quot;) // 2 becomes 1
 assertTrue(inventory.decrement(&quot;banana&quot;)) // 1 becomes 0, so the key is removed
 assertFalse(inventory.decrement(&quot;orange&quot;)) // absent: nothing changes
 
-assertEquals(mapOf(&quot;apple&quot; to 1), inventory)</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div></div></div>
+assertEquals(mapOf(&quot;apple&quot; to 1), inventory)</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><div class="sample-container"><pre><code class="monospace block lang-kotlin" theme="idea">// The first 4 characters in a row that are all different
+val signal = &quot;abcabdefa&quot;
+val window = mutableMapOf&lt;Char, Int&gt;()
+val end = signal.indices.first { i -&gt;
+    window.increment(signal[i])
+    if (i &gt;= 4) window.decrement(signal[i - 4])
+    window.size == 4
+}
+
+assertEquals(&quot;cabd&quot;, signal.substring(end - 3, end + 1))</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div></div></div>
 </div>
     <div class="footer">
         <div class="footer--container">

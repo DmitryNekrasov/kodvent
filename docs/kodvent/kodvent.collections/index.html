@@ -43,7 +43,7 @@
         </button>
         <div class="navigation-controls--break ui-kit_mobile-only"></div>
         <div class="library-version" id="library-version">
-0.4.1        </div>
+0.4.2        </div>
         <div class="navigation-controls">
         <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
                 <button class="platform-tag platform-selector common-like" data-active="" aria-pressed="true"
@@ -107,14 +107,29 @@
   <div class="breadcrumbs"><a href="../../index.html">kodvent</a><span class="delimiter">/</span><span class="current">kodvent.collections</span></div>
   <div class="cover ">
     <h1 class="cover"><span><span>Package-level</span></span> <span><span>declarations</span></span></h1>
-    <div class="platform-hinted UnderCoverText" data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><p class="paragraph"><a href="increment.html">increment</a> and <a href="decrement.html">decrement</a> for a <code class="lang-kotlin">MutableMap</code> that counts elements.</p></div></div>
+    <div class="platform-hinted UnderCoverText" data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><p class="paragraph"><a href="counts.html">counts</a>, which returns the number of occurrences of each element, <a href="increment.html">increment</a> and <a href="decrement.html">decrement</a> for a <code class="lang-kotlin">MutableMap</code> that counts elements, and <a href="k-largest.html">kLargest</a> and <a href="k-smallest.html">kSmallest</a>, which return the k largest and the k smallest elements.</p></div></div>
   </div>
   <div class="tabbedcontent">
     <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="FUNCTION,EXTENSION_FUNCTION">Functions</button></div>
     <div class="tabs-section-body">
       <div data-togglable="EXTENSION_FUNCTION">
         <h2 class="tableheader">Functions</h2>
-        <div class="table"><a data-name="1875903060%2FFunctions%2F1558683979" anchor-label="decrement" id="1875903060%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+        <div class="table"><a data-name="132960496%2FFunctions%2F1558683979" anchor-label="counts" id="132960496%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="counts.html"><span><span>counts</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="132960496%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a><span class="token punctuation">.</span><a href="counts.html"><span class="token function">counts</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-map/index.html">Map</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char/index.html">Char</a><span class="token punctuation">, </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Returns the number of occurrences of each character, with the keys in the order of their first occurrence. O(n) on average.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="counts.html">T</a><span class="token operator">&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-iterable/index.html">Iterable</a><span class="token operator">&lt;</span><a href="counts.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="counts.html"><span class="token function">counts</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-map/index.html">Map</a><span class="token operator">&lt;</span><a href="counts.html">T</a><span class="token punctuation">, </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Returns the number of occurrences of each element, with the keys in the order of their first occurrence. O(n) on average.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1875903060%2FFunctions%2F1558683979" anchor-label="decrement" id="1875903060%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
           <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
             <div class="main-subrow keyValue ">
               <div class=""><span class="inline-flex">
@@ -140,6 +155,96 @@
               <div>
                 <div class="title">
                   <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="increment.html">T</a><span class="token operator">&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-mutable-map/index.html">MutableMap</a><span class="token operator">&lt;</span><a href="increment.html">T</a><span class="token punctuation">, </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="increment.html"><span class="token function">increment</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="increment.html">T</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Increments the count for <a href="increment.html">key</a> by 1, treating a missing <a href="increment.html">key</a> as 0.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1411252515%2FFunctions%2F1558683979" anchor-label="kLargest" id="-1411252515%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="k-largest.html"><span>k</span><wbr></wbr><span><span>Largest</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1411252515%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="k-largest.html">T</a><span class="token operator"> : </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-comparable/index.html">Comparable</a><span class="token operator">&lt;</span><a href="k-largest.html">T</a><span class="token operator">&gt;</span><span class="token operator">&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-iterable/index.html">Iterable</a><span class="token operator">&lt;</span><a href="k-largest.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="k-largest.html"><span class="token function">kLargest</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">k<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="k-largest.html">T</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Returns the <a href="k-largest.html">k</a> largest of these elements, the largest first. The result is the same list as <code class="lang-kotlin">sortedDescending().take(k)</code>, so of equal elements the earlier ones are kept and come first. O(n log k).</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1852510413%2FFunctions%2F1558683979" anchor-label="kLargestBy" id="1852510413%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="k-largest-by.html"><span>k</span><wbr></wbr><span>Largest</span><wbr></wbr><span><span>By</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1852510413%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="k-largest-by.html">T</a><span class="token punctuation">, </span><a href="k-largest-by.html">R</a><span class="token operator"> : </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-comparable/index.html">Comparable</a><span class="token operator">&lt;</span><a href="k-largest-by.html">R</a><span class="token operator">&gt;</span><span class="token operator">&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-iterable/index.html">Iterable</a><span class="token operator">&lt;</span><a href="k-largest-by.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="k-largest-by.html"><span class="token function">kLargestBy</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">k<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">crossinline </span>selector<span class="token operator">: </span><span class="token punctuation">(</span><a href="k-largest-by.html">T</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="k-largest-by.html">R</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="k-largest-by.html">T</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Returns the <a href="k-largest-by.html">k</a> elements with the largest keys given by <a href="k-largest-by.html">selector</a>, the largest first. The result is the same list as <code class="lang-kotlin">sortedByDescending(selector).take(k)</code>, so of equal keys the earlier elements are kept and come first. O(n log k).</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-429301238%2FFunctions%2F1558683979" anchor-label="kLargestWith" id="-429301238%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="k-largest-with.html"><span>k</span><wbr></wbr><span>Largest</span><wbr></wbr><span><span>With</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-429301238%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="k-largest-with.html">T</a><span class="token operator">&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-iterable/index.html">Iterable</a><span class="token operator">&lt;</span><a href="k-largest-with.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="k-largest-with.html"><span class="token function">kLargestWith</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">k<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">comparator<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-comparator/index.html">Comparator</a><span class="token operator">&lt;</span><span class="token keyword">in </span><a href="k-largest-with.html">T</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="k-largest-with.html">T</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Returns the <a href="k-largest-with.html">k</a> largest of these elements by <a href="k-largest-with.html">comparator</a>, the largest first. The result is the same list as <code class="lang-kotlin">sortedWith(comparator.reversed()).take(k)</code>, so of equal elements the earlier ones are kept and come first. O(n log k).</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2136878494%2FFunctions%2F1558683979" anchor-label="kSmallest" id="2136878494%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="k-smallest.html"><span>k</span><wbr></wbr><span><span>Smallest</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2136878494%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="k-smallest.html">T</a><span class="token operator"> : </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-comparable/index.html">Comparable</a><span class="token operator">&lt;</span><a href="k-smallest.html">T</a><span class="token operator">&gt;</span><span class="token operator">&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-iterable/index.html">Iterable</a><span class="token operator">&lt;</span><a href="k-smallest.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="k-smallest.html"><span class="token function">kSmallest</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">k<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="k-smallest.html">T</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Returns the <a href="k-smallest.html">k</a> smallest of these elements, the smallest first. The result is the same list as <code class="lang-kotlin">sorted().take(k)</code>, so of equal elements the earlier ones are kept and come first. O(n log k).</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-254620402%2FFunctions%2F1558683979" anchor-label="kSmallestBy" id="-254620402%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="k-smallest-by.html"><span>k</span><wbr></wbr><span>Smallest</span><wbr></wbr><span><span>By</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-254620402%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="k-smallest-by.html">T</a><span class="token punctuation">, </span><a href="k-smallest-by.html">R</a><span class="token operator"> : </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-comparable/index.html">Comparable</a><span class="token operator">&lt;</span><a href="k-smallest-by.html">R</a><span class="token operator">&gt;</span><span class="token operator">&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-iterable/index.html">Iterable</a><span class="token operator">&lt;</span><a href="k-smallest-by.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="k-smallest-by.html"><span class="token function">kSmallestBy</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">k<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">crossinline </span>selector<span class="token operator">: </span><span class="token punctuation">(</span><a href="k-smallest-by.html">T</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="k-smallest-by.html">R</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="k-smallest-by.html">T</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Returns the <a href="k-smallest-by.html">k</a> elements with the smallest keys given by <a href="k-smallest-by.html">selector</a>, the smallest first. The result is the same list as <code class="lang-kotlin">sortedBy(selector).take(k)</code>, so of equal keys the earlier elements are kept and come first. O(n log k).</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2065963253%2FFunctions%2F1558683979" anchor-label="kSmallestWith" id="-2065963253%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="k-smallest-with.html"><span>k</span><wbr></wbr><span>Smallest</span><wbr></wbr><span><span>With</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2065963253%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="k-smallest-with.html">T</a><span class="token operator">&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-iterable/index.html">Iterable</a><span class="token operator">&lt;</span><a href="k-smallest-with.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="k-smallest-with.html"><span class="token function">kSmallestWith</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">k<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">comparator<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-comparator/index.html">Comparator</a><span class="token operator">&lt;</span><span class="token keyword">in </span><a href="k-smallest-with.html">T</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="k-smallest-with.html">T</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Returns the <a href="k-smallest-with.html">k</a> smallest of these elements by <a href="k-smallest-with.html">comparator</a>, the smallest first. The result is the same list as <code class="lang-kotlin">sortedWith(comparator).take(k)</code>, so of equal elements the earlier ones are kept and come first. O(n log k).</p></div></div></div>
                 </div>
               </div>
             </div>

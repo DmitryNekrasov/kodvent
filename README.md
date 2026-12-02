@@ -70,13 +70,11 @@ These are 16 lines of code, and the solution without the library takes 108. The 
 | **Counting** | `kodvent.collections` | `counts()` returns how many times each element of a collection or each character of a string occurs, `MutableMap<T, Int>.increment` / `decrement` change one count | $O(n)$ and $O(1)$ on average |
 | **Largest and Smallest** | `kodvent.collections` | `kLargest(k)` and `kSmallest(k)` with `…By` and `…With` variants return the k largest or smallest elements of a collection without sorting all of them | $O(n \log k)$ |
 
-`counts`, `kLargest` and `kSmallest` are not released yet, they will be available in the next version.
-
 For full API details and parameter descriptions, see the [KDoc reference](https://dmitrynekrasov.github.io/kodvent/).
 
 ## Installation
 
-Kodvent 0.4.1 requires Kotlin 2.4.0 or newer.
+Kodvent 0.4.2 requires Kotlin 2.4.0 or newer.
 
 To start a new Advent of Code repository, use the [Advent of Code Kotlin Multiplatform Template](https://github.com/DmitryNekrasov/advent-of-code-kotlin-multiplatform-template). It already depends on kodvent, builds for the JVM and for the native target of the host, and has 12 scaffolded days with their tests.
 
@@ -89,7 +87,7 @@ kotlin {
     sourceSets {
         commonMain {
             dependencies {
-                implementation("io.github.dmitrynekrasov:kodvent:0.4.1")
+                implementation("io.github.dmitrynekrasov:kodvent:0.4.2")
             }
         }
     }
@@ -100,7 +98,7 @@ kotlin {
 
 ```kotlin
 dependencies {
-    implementation("io.github.dmitrynekrasov:kodvent:0.4.1")
+    implementation("io.github.dmitrynekrasov:kodvent:0.4.2")
 }
 ```
 
@@ -108,7 +106,7 @@ dependencies {
 
 ```groovy
 dependencies {
-    implementation 'io.github.dmitrynekrasov:kodvent:0.4.1'
+    implementation 'io.github.dmitrynekrasov:kodvent:0.4.2'
 }
 ```
 
@@ -118,7 +116,7 @@ Declare the library in `gradle/libs.versions.toml`:
 
 ```toml
 [versions]
-kodvent = "0.4.1"
+kodvent = "0.4.2"
 
 [libraries]
 kodvent = { module = "io.github.dmitrynekrasov:kodvent", version.ref = "kodvent" }
@@ -132,7 +130,7 @@ Then use `libs.kodvent` in place of the coordinates in the snippets above, as in
 <dependency>
     <groupId>io.github.dmitrynekrasov</groupId>
     <artifactId>kodvent-jvm</artifactId>
-    <version>0.4.1</version>
+    <version>0.4.2</version>
 </dependency>
 ```
 

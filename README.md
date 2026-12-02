@@ -68,8 +68,9 @@ These are 16 lines of code, and the solution without the library takes 108. The 
 | **Math** | `kodvent.math` | `gcd`, `lcm`, `Long.pow` (binary exponentiation), modular `pow`, `sqr` | $O(\log n)$ multiplications for pow |
 | **String Algorithms** | `kodvent.strings` | KMP prefix function, `allIndicesOf` for pattern matching, generic sequence support | $O(n + m)$ |
 | **Counting** | `kodvent.collections` | `counts()` returns how many times each element of a collection or each character of a string occurs, `MutableMap<T, Int>.increment` / `decrement` change one count | $O(n)$ and $O(1)$ on average |
+| **Largest and Smallest** | `kodvent.collections` | `kLargest(k)` and `kSmallest(k)` with `…By` and `…With` variants return the k largest or smallest elements of a collection without sorting all of them | $O(n \log k)$ |
 
-`counts` is not released yet, it will be available in the next version.
+`counts`, `kLargest` and `kSmallest` are not released yet, they will be available in the next version.
 
 For full API details and parameter descriptions, see the [KDoc reference](https://dmitrynekrasov.github.io/kodvent/).
 
@@ -157,12 +158,13 @@ val dsu = DisjointSetUnion(4)  // dsu.union(0, 1) joins two sets
 val sums = SegmentTree(listOf(1, 3, 5, 7), Int::plus)  // sums[1, 2] is 8
 val ids = Enumerator<String>()  // ids["you"] is 0, then ids["out"] is 1
 
-// Binary search on the answer, number theory, string matching, counting
+// Binary search on the answer, number theory, string matching, counting, the largest elements
 val root = partitionPoint(0, 100) { i: Int -> i * i < 50 }  // 8
 val divisor = gcd(48, 18)  // 6
 val power = 2L.pow(100, 1_000_000_007)  // 976371285
 val found = "ababcababa".allIndicesOf("aba")  // [0, 5, 7]
 val counts = listOf(3, 1, 3, 2, 3).counts()  // {3=3, 1=1, 2=1}
+val (max, secondMax) = listOf(5, 1, 9, 4, 8).kLargest(2)  // 9 and 8
 ```
 
 The [documentation](https://dmitrynekrasov.github.io/kodvent/) describes every package with examples and shows real Advent of Code solutions as they look without kodvent and with it.

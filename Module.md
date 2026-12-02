@@ -1,6 +1,6 @@
 # Module kodvent
 
-Kodvent is a Kotlin Multiplatform library for [Advent of Code](https://adventofcode.com/) and competitive programming. It has grids, breadth-first search and Dijkstra's algorithm, a heap, a disjoint set union, a segment tree and an enumerator, binary and ternary search, and functions for parsing the input, number theory, string matching and counting. All of it is common Kotlin with no dependencies, so it works on JVM, JS, Wasm and Native.
+Kodvent is a Kotlin Multiplatform library for [Advent of Code](https://adventofcode.com/) and competitive programming. It has grids, breadth-first search and Dijkstra's algorithm, a heap, a disjoint set union, a segment tree and an enumerator, binary and ternary search, and functions for parsing the input, number theory, string matching and counting, and for finding the k largest or smallest elements. All of it is common Kotlin with no dependencies, so it works on JVM, JS, Wasm and Native.
 
 A solution of a puzzle usually starts with code that is not about the puzzle: bounds checks around a map, a table of 4 offsets, a queue for a search, a priority queue, which common Kotlin does not have. With kodvent this code is already written and tested, and the solution keeps only the logic of the puzzle. The sections below describe each package with examples. For grids, [bfs][kodvent.graph.bfs] and [dijkstra][kodvent.graph.dijkstra] they also show real solutions from Advent of Code, as they were written without the library and as they look with it.
 
@@ -650,9 +650,9 @@ val period = "abababab".length - pi.last()  // 2
 val numbersPi = prefixFunction(numbers.size, numbers::get)
 ```
 
-## Counting
+## Collections
 
-The [kodvent.collections] package counts elements. [counts][kodvent.collections.counts] returns the number of occurrences of each element of a collection or each character of a string, with the keys in the order of their first occurrence. [increment][kodvent.collections.increment] and [decrement][kodvent.collections.decrement] are for a map whose counts change as elements are added and removed, as in a window that moves along a string. `decrement` removes a key when its count reaches 0.
+The [kodvent.collections] package counts elements and finds the largest and the smallest of them. [counts][kodvent.collections.counts] returns the number of occurrences of each element of a collection or each character of a string, with the keys in the order of their first occurrence. [increment][kodvent.collections.increment] and [decrement][kodvent.collections.decrement] are for a map whose counts change as elements are added and removed, as in a window that moves along a string. `decrement` removes a key when its count reaches 0.
 
 ```kotlin
 import kodvent.collections.*
@@ -675,9 +675,26 @@ val end = signal.indices.first { i ->
 }
 ```
 
+[kLargest][kodvent.collections.kLargest] and [kSmallest][kodvent.collections.kSmallest] return the k largest elements, the largest first, and the k smallest, the smallest first, in O(n log k). The result is the same list as `sortedDescending().take(k)` or `sorted().take(k)`, so of equal elements the earlier ones are kept and come first. The `By` forms compare the keys given by a selector, and the `With` forms use a comparator, whose largest elements are the last ones in its order.
+
+```kotlin
+listOf(5, 1, 9, 4, 8).kLargest(2)  // [9, 8]
+listOf(5, 1, 9, 4, 8).kSmallest(3)  // [1, 4, 5]
+val (max, secondMax) = listOf(7, 3, 7).kLargest(2)  // 7 and 7
+
+// The 3 most and the 3 least common IDs, of equal counts the ones that occur first
+val counts = listOf(7, 3, 7, 5, 3, 9, 7, 5, 9, 2).counts()
+counts.entries.kLargestBy(3) { it.value }.map { it.key }  // [7, 3, 5]
+counts.entries.kSmallestBy(3) { it.value }.map { it.key }  // [2, 3, 5]
+
+// The 2 best players are the 2 smallest by a comparator that puts the best one first
+// players: List<Player>
+val best = players.kSmallestWith(2, compareByDescending<Player> { it.stars }.thenBy { it.minutes })
+```
+
 # Package kodvent.collections
 
-[counts], which returns the number of occurrences of each element, and [increment] and [decrement] for a `MutableMap` that counts elements.
+[counts], which returns the number of occurrences of each element, [increment] and [decrement] for a `MutableMap` that counts elements, and [kLargest] and [kSmallest], which return the k largest and the k smallest elements.
 
 # Package kodvent.datastructures
 

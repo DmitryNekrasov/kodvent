@@ -3,6 +3,15 @@ public final class kodvent/collections/CountsKt {
 	public static final fun counts (Ljava/lang/Iterable;)Ljava/util/Map;
 }
 
+public final class kodvent/collections/KLargestAndKSmallestKt {
+	public static final fun kLargest (Ljava/lang/Iterable;I)Ljava/util/List;
+	public static final fun kLargestBy (Ljava/lang/Iterable;ILkotlin/jvm/functions/Function1;)Ljava/util/List;
+	public static final fun kLargestWith (Ljava/lang/Iterable;ILjava/util/Comparator;)Ljava/util/List;
+	public static final fun kSmallest (Ljava/lang/Iterable;I)Ljava/util/List;
+	public static final fun kSmallestBy (Ljava/lang/Iterable;ILkotlin/jvm/functions/Function1;)Ljava/util/List;
+	public static final fun kSmallestWith (Ljava/lang/Iterable;ILjava/util/Comparator;)Ljava/util/List;
+}
+
 public final class kodvent/collections/MapExtensionsKt {
 	public static final fun decrement (Ljava/util/Map;Ljava/lang/Object;)Z
 	public static final fun increment (Ljava/util/Map;Ljava/lang/Object;)V

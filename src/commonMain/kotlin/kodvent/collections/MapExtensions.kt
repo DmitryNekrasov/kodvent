@@ -10,7 +10,9 @@ package kodvent.collections
 /**
  * Increments the count for [key] by 1, treating a missing [key] as 0.
  *
- * @sample samples.IncrementAndDecrementSamples.incrementCountingWords
+ * @sample samples.IncrementAndDecrementSamples.distinctWindow
+ *
+ * @see counts
  */
 public fun <T> MutableMap<T, Int>.increment(key: T) {
     this[key] = (this[key] ?: 0) + 1
@@ -21,6 +23,9 @@ public fun <T> MutableMap<T, Int>.increment(key: T) {
  * [key] was present, `false` otherwise.
  *
  * @sample samples.IncrementAndDecrementSamples.decrementBasicUsage
+ * @sample samples.IncrementAndDecrementSamples.distinctWindow
+ *
+ * @see counts
  */
 @IgnorableReturnValue
 public fun <T> MutableMap<T, Int>.decrement(key: T): Boolean {

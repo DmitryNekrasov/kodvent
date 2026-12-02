@@ -15,11 +15,17 @@ import kotlin.test.assertTrue
 class IncrementAndDecrementSamples {
 
     @Test
-    fun incrementCountingWords() {
-        val counts = mutableMapOf<String, Int>()
-        "the cat and the dog".split(" ").forEach { counts.increment(it) }
+    fun distinctWindow() {
+        // The first 4 characters in a row that are all different
+        val signal = "abcabdefa"
+        val window = mutableMapOf<Char, Int>()
+        val end = signal.indices.first { i ->
+            window.increment(signal[i])
+            if (i >= 4) window.decrement(signal[i - 4])
+            window.size == 4
+        }
 
-        assertEquals(mapOf("the" to 2, "cat" to 1, "and" to 1, "dog" to 1), counts)
+        assertEquals("cabd", signal.substring(end - 3, end + 1))
     }
 
     @Test

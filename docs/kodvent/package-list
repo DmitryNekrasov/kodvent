@@ -1,8 +1,16 @@
 $dokka.format:html-v1
 $dokka.linkExtension:html
 $dokka.location:kodvent.collections////PointingToDeclaration/kodvent/kodvent.collections/index.html
+$dokka.location:kodvent.collections//counts/kotlin.CharSequence#/PointingToDeclaration/kodvent/kodvent.collections/counts.html
+$dokka.location:kodvent.collections//counts/kotlin.collections.Iterable[TypeParam(bounds=[kotlin.Any?])]#/PointingToDeclaration/kodvent/kodvent.collections/counts.html
 $dokka.location:kodvent.collections//decrement/kotlin.collections.MutableMap[TypeParam(bounds=[kotlin.Any?]),kotlin.Int]#TypeParam(bounds=[kotlin.Any?])/PointingToDeclaration/kodvent/kodvent.collections/decrement.html
 $dokka.location:kodvent.collections//increment/kotlin.collections.MutableMap[TypeParam(bounds=[kotlin.Any?]),kotlin.Int]#TypeParam(bounds=[kotlin.Any?])/PointingToDeclaration/kodvent/kodvent.collections/increment.html
+$dokka.location:kodvent.collections//kLargest/kotlin.collections.Iterable[TypeParam(bounds=[kotlin.Comparable[^]])]#kotlin.Int/PointingToDeclaration/kodvent/kodvent.collections/k-largest.html
+$dokka.location:kodvent.collections//kLargestBy/kotlin.collections.Iterable[TypeParam(bounds=[kotlin.Any?])]#kotlin.Int#kotlin.Function1[TypeParam(bounds=[kotlin.Any?]),TypeParam(bounds=[kotlin.Comparable[^]])]/PointingToDeclaration/kodvent/kodvent.collections/k-largest-by.html
+$dokka.location:kodvent.collections//kLargestWith/kotlin.collections.Iterable[TypeParam(bounds=[kotlin.Any?])]#kotlin.Int#kotlin.Comparator[TypeParam(bounds=[kotlin.Any?])]/PointingToDeclaration/kodvent/kodvent.collections/k-largest-with.html
+$dokka.location:kodvent.collections//kSmallest/kotlin.collections.Iterable[TypeParam(bounds=[kotlin.Comparable[^]])]#kotlin.Int/PointingToDeclaration/kodvent/kodvent.collections/k-smallest.html
+$dokka.location:kodvent.collections//kSmallestBy/kotlin.collections.Iterable[TypeParam(bounds=[kotlin.Any?])]#kotlin.Int#kotlin.Function1[TypeParam(bounds=[kotlin.Any?]),TypeParam(bounds=[kotlin.Comparable[^]])]/PointingToDeclaration/kodvent/kodvent.collections/k-smallest-by.html
+$dokka.location:kodvent.collections//kSmallestWith/kotlin.collections.Iterable[TypeParam(bounds=[kotlin.Any?])]#kotlin.Int#kotlin.Comparator[TypeParam(bounds=[kotlin.Any?])]/PointingToDeclaration/kodvent/kodvent.collections/k-smallest-with.html
 $dokka.location:kodvent.datastructures////PointingToDeclaration/kodvent/kodvent.datastructures/index.html
 $dokka.location:kodvent.datastructures//Heap/#/PointingToDeclaration/kodvent/kodvent.datastructures/-heap.html
 $dokka.location:kodvent.datastructures//toHeap/kotlin.collections.Iterable[TypeParam(bounds=[kotlin.Any?])]#kotlin.Comparator[TypeParam(bounds=[kotlin.Any?])]/PointingToDeclaration/kodvent/kodvent.datastructures/to-heap.html

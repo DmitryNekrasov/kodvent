@@ -43,7 +43,7 @@
         </button>
         <div class="navigation-controls--break ui-kit_mobile-only"></div>
         <div class="library-version" id="library-version">
-0.4.1        </div>
+0.4.2        </div>
         <div class="navigation-controls">
         <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
                 <button class="platform-tag platform-selector common-like" data-active="" aria-pressed="true"
@@ -108,7 +108,7 @@
   <div class="cover ">
     <h1 class="cover"><span>get</span><wbr></wbr><span>Or</span><wbr></wbr><span><span>Null</span></span></h1>
   </div>
-  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="get-or-null.html"><span class="token function">getOrNull</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">position<span class="token operator">: </span><a href="../-position/index.html">Position</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html">T</a><span class="token operator">?</span><span class="source-link-wrapper"><span class="source-link" data-element-type="source-link">(<a href="https://github.com/DmitryNekrasov/kodvent/tree/v0.4.1/src/commonMain/kotlin/kodvent/grid/Grid.kt#L92">source</a>)</span></span></div><p class="paragraph">Returns the value at <a href="get-or-null.html">position</a>, or <code class="lang-kotlin">null</code> if <a href="get-or-null.html">position</a> is outside this grid. In a <code class="lang-kotlin">Grid&lt;T?&gt;</code> a null cell looks the same, so test <code class="lang-kotlin">position in grid</code> there.</p><h4 class="">Samples</h4><div class="sample-container"><pre><code class="monospace block lang-kotlin" theme="idea">val grid = listOf(&quot;12&quot;).toGrid { it.digitToInt() }
+  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="get-or-null.html"><span class="token function">getOrNull</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">position<span class="token operator">: </span><a href="../-position/index.html">Position</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html">T</a><span class="token operator">?</span><span class="source-link-wrapper"><span class="source-link" data-element-type="source-link">(<a href="https://github.com/DmitryNekrasov/kodvent/tree/v0.4.2/src/commonMain/kotlin/kodvent/grid/Grid.kt#L92">source</a>)</span></span></div><p class="paragraph">Returns the value at <a href="get-or-null.html">position</a>, or <code class="lang-kotlin">null</code> if <a href="get-or-null.html">position</a> is outside this grid. In a <code class="lang-kotlin">Grid&lt;T?&gt;</code> a null cell looks the same, so test <code class="lang-kotlin">position in grid</code> there.</p><h4 class="">Samples</h4><div class="sample-container"><pre><code class="monospace block lang-kotlin" theme="idea">val grid = listOf(&quot;12&quot;).toGrid { it.digitToInt() }
 val inside = Position(1, 0)
 val outside = Position(2, 0)
 

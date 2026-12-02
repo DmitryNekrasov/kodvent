@@ -1,6 +1,6 @@
 # Module kodvent
 
-Kodvent is a Kotlin Multiplatform library for [Advent of Code](https://adventofcode.com/) and competitive programming. It has grids, breadth-first search and Dijkstra's algorithm, a heap, a disjoint set union, a segment tree and an enumerator, binary and ternary search, and functions for parsing the input, number theory and string matching. All of it is common Kotlin with no dependencies, so it works on JVM, JS, Wasm and Native.
+Kodvent is a Kotlin Multiplatform library for [Advent of Code](https://adventofcode.com/) and competitive programming. It has grids, breadth-first search and Dijkstra's algorithm, a heap, a disjoint set union, a segment tree and an enumerator, binary and ternary search, and functions for parsing the input, number theory, string matching and counting. All of it is common Kotlin with no dependencies, so it works on JVM, JS, Wasm and Native.
 
 A solution of a puzzle usually starts with code that is not about the puzzle: bounds checks around a map, a table of 4 offsets, a queue for a search, a priority queue, which common Kotlin does not have. With kodvent this code is already written and tested, and the solution keeps only the logic of the puzzle. The sections below describe each package with examples. For grids, [bfs][kodvent.graph.bfs] and [dijkstra][kodvent.graph.dijkstra] they also show real solutions from Advent of Code, as they were written without the library and as they look with it.
 
@@ -652,22 +652,32 @@ val numbersPi = prefixFunction(numbers.size, numbers::get)
 
 ## Counting
 
-The [kodvent.collections] package has [increment][kodvent.collections.increment] and [decrement][kodvent.collections.decrement] for a map that counts elements. `decrement` removes a key when its count reaches 0.
+The [kodvent.collections] package counts elements. [counts][kodvent.collections.counts] returns the number of occurrences of each element of a collection or each character of a string, with the keys in the order of their first occurrence. [increment][kodvent.collections.increment] and [decrement][kodvent.collections.decrement] are for a map whose counts change as elements are added and removed, as in a window that moves along a string. `decrement` removes a key when its count reaches 0.
 
 ```kotlin
 import kodvent.collections.*
 
-val frequencies = mutableMapOf<Char, Int>()
-"mississippi".forEach { frequencies.increment(it) }
-// frequencies is {m=1, i=4, s=4, p=2}
+listOf(3, 1, 3, 2, 3).counts()  // {3=3, 1=1, 2=1}
+"mississippi".counts()  // {m=1, i=4, s=4, p=2}
 
-frequencies.decrement('m')
-// frequencies is {i=4, s=4, p=2}
+// Each number of the left list times the number of its occurrences in the right one
+// left, right: List<Int>
+val occurrences = right.counts()
+val similarity = left.sumOf { it * (occurrences[it] ?: 0) }  // an absent number is not a key
+
+// The end of the first 4 characters in a row that are all different
+// signal: String
+val window = mutableMapOf<Char, Int>()
+val end = signal.indices.first { i ->
+    window.increment(signal[i])
+    if (i >= 4) window.decrement(signal[i - 4])
+    window.size == 4
+}
 ```
 
 # Package kodvent.collections
 
-[increment] and [decrement] for a `MutableMap` that counts elements.
+[counts], which returns the number of occurrences of each element, and [increment] and [decrement] for a `MutableMap` that counts elements.
 
 # Package kodvent.datastructures
 

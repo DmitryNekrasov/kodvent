@@ -152,7 +152,7 @@ The loop over the 3 x 3 square with its bounds test is now [neighbors8][kodvent.
 
 ## Graph search
 
-The [kodvent.graph] package has [bfs][kodvent.graph.bfs] and [dijkstra][kodvent.graph.dijkstra]. They search over states of any kind: a `Position`, a data class, a pair, a number, anything with stable `equals` and `hashCode`. An array does not fit, because it is compared by identity. There is no graph to build. A lambda returns the neighbors of a state, and for `dijkstra` it returns every neighbor with the cost of the step. The result is a map from every state that can be reached to its distance from the start, so a state that cannot be reached is not in the map.
+The [kodvent.graph] package has [bfs][kodvent.graph.bfs] and [dijkstra][kodvent.graph.dijkstra]. They search over states of any kind: a `Position`, a data class, a pair, a number, anything with stable `equals` and `hashCode`. An array does not fit, because it is compared by identity. There is no graph to build. A lambda returns the neighbors of a state, and for `dijkstra` it returns every neighbor with the cost of the step. The result is a map from every state that can be reached to its distance from the start, so a state that cannot be reached is not in the map. With `maxDistance`, `bfs` also leaves out the states farther than that many steps.
 
 ```kotlin
 import kodvent.graph.*

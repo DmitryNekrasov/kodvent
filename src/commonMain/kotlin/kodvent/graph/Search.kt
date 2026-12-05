@@ -14,20 +14,24 @@ import kodvent.datastructures.Heap
  * fewest steps from [start] to every state it reaches, with [start] at 0. A state that cannot be reached is
  * not in the map, and the order of the map is unspecified.
  *
- * [neighbors] returns the states one step away from a state and is called once for every reached state.
- * The search visits every reachable state, so in an endless space [neighbors] has to set a bound. O(V + E)
- * for V reached states and E steps out of them.
+ * [neighbors] returns the states one step away from a state and is called once for every reached state
+ * closer than [maxDistance]. The search reaches no state farther than [maxDistance] steps, so in an endless
+ * space either [maxDistance] or [neighbors] has to set a bound. O(V + E) for V reached states and E steps
+ * out of them.
  *
  * A state is any value with stable `equals` and `hashCode`, such as a `Position`, a data class or a list,
  * but not an array, which compares by identity. A state that is itself a collection needs a named
  * argument, `bfs(start = listOf(0, 0))`.
  *
+ * @throws IllegalArgumentException if [maxDistance] is negative
+ *
  * @sample samples.GraphSamples.shortestPathInMaze
  * @sample samples.GraphSamples.floodFill
  * @sample samples.GraphSamples.statesThatAreNotCells
+ * @sample samples.GraphSamples.endlessStates
  */
-public fun <S> bfs(start: S, neighbors: (state: S) -> Iterable<S>): Map<S, Int> =
-    bfs(starts = listOf(start), neighbors = neighbors)
+public fun <S> bfs(start: S, maxDistance: Int = Int.MAX_VALUE, neighbors: (state: S) -> Iterable<S>): Map<S, Int> =
+    bfs(starts = listOf(start), maxDistance = maxDistance, neighbors = neighbors)
 
 /**
  * [Breadth-first search](https://en.wikipedia.org/wiki/Breadth-first_search) from all of [starts] at once,
@@ -35,15 +39,22 @@ public fun <S> bfs(start: S, neighbors: (state: S) -> Iterable<S>): Map<S, Int> 
  * repeated start counts once, and no starts give an empty map. A collection of starts fits both overloads,
  * so name the argument: `bfs(starts = sources) { ... }`. O(V + E).
  *
+ * @throws IllegalArgumentException if [maxDistance] is negative
+ *
  * @sample samples.GraphSamples.severalStarts
  */
-public fun <S> bfs(starts: Iterable<S>, neighbors: (state: S) -> Iterable<S>): Map<S, Int> {
+public fun <S> bfs(
+    starts: Iterable<S>,
+    maxDistance: Int = Int.MAX_VALUE,
+    neighbors: (state: S) -> Iterable<S>
+): Map<S, Int> {
+    require(maxDistance >= 0) { "maxDistance must not be negative, but was $maxDistance" }
     // Unlike a HashMap, a LinkedHashMap iterates in the same order on every platform.
     val distances = LinkedHashMap<S, Int>()
     val queue = ArrayDeque<S>()
     for (start in starts) if (distances.put(start, 0) == null) queue.addLast(start)
     var distance = 0
-    while (queue.isNotEmpty()) {
+    while (queue.isNotEmpty() && distance < maxDistance) {
         distance++
         repeat(queue.size) {
             for (next in neighbors(queue.removeFirst())) {

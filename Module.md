@@ -171,6 +171,9 @@ val region = bfs(position) { p -> garden.neighbors(p).filter { garden[it] == gar
 val exits = maze.positionsOf('E')
 val toNearestExit = bfs(starts = exits) { p -> maze.neighbors(p).filter { maze[it] != '#' } }
 
+// The numbers at most 3 steps from 1. The numbers have no end, but the search stops at maxDistance
+val near = bfs(1, maxDistance = 3) { n -> listOf(2 * n, n + 1) }
+
 // Steps with costs: edges[vertex] is a list of pairs, the next vertex to the cost of the step
 val costs = dijkstra(0) { vertex -> edges[vertex] }
 ```

@@ -178,7 +178,7 @@ val near = bfs(1, maxDistance = 3) { n -> listOf(2 * n, n + 1) }
 val costs = dijkstra(0) { vertex -> edges[vertex] }
 ```
 
-With a lambda that does not give the type of its parameter, a collection of starts fits both overloads, so name the argument `starts =`.
+With a lambda that does not give the type of its parameter, a collection of starts also fits the overloads with a single start, so name the argument `starts =`.
 
 A state does not have to be a cell. In [Factory](https://adventofcode.com/2025/day/10), day 10 of 2025, a machine has lights and buttons, and a button toggles some of the lights. Part 1 asks for the fewest presses that turn the lights from all off into a given pattern. A state is the set of lights that are on, kept as a bitmask. Without kodvent ([the original solution](https://github.com/DmitryNekrasov/AoC-2025/blob/247c7eeb1d5402221498fb397ce649527d125446/src/main/kotlin/day10/Day10.kt#L23-L40)):
 

@@ -15,8 +15,8 @@ import kodvent.datastructures.Heap
  * not in the map, and the order of the map is unspecified.
  *
  * [neighbors] returns the states one step away from a state and is called once for every reached state.
- * The search visits every reachable state, so in an endless space either [neighbors] or a `maxDistance` has
- * to set a bound. O(V + E) for V reached states and E steps out of them.
+ * The search visits every reachable state, so in an endless space [neighbors] has to set a bound, unless the
+ * overload with `maxDistance` is used. O(V + E) for V reached states and E steps out of them.
  *
  * A state is any value with stable `equals` and `hashCode`, such as a `Position`, a data class or a list,
  * but not an array, which compares by identity. A state that is itself a collection needs a named
@@ -32,8 +32,8 @@ public fun <S> bfs(start: S, neighbors: (state: S) -> Iterable<S>): Map<S, Int> 
 /**
  * [Breadth-first search](https://en.wikipedia.org/wiki/Breadth-first_search) from all of [starts] at once,
  * each at 0: like [bfs] from a single start, but the distance of a state is to the nearest of them. A
- * repeated start counts once, and no starts give an empty map. A collection of starts fits both overloads,
- * so name the argument: `bfs(starts = sources) { ... }`. O(V + E).
+ * repeated start counts once, and no starts give an empty map. A collection of starts also fits the overload
+ * with a single start, so name the argument: `bfs(starts = sources) { ... }`. O(V + E).
  *
  * @sample samples.GraphSamples.severalStarts
  */
@@ -56,7 +56,8 @@ public fun <S> bfs(start: S, maxDistance: Int, neighbors: (state: S) -> Iterable
 /**
  * [Breadth-first search](https://en.wikipedia.org/wiki/Breadth-first_search) from all of [starts] at once,
  * each at 0, up to [maxDistance] steps: the starts are as in [bfs] without a bound, and [maxDistance] is as in
- * [bfs] from a single start. O(V + E).
+ * [bfs] from a single start. A collection of starts also fits the overload with a single start, so name the
+ * argument: `bfs(starts = sources, maxDistance = 3) { ... }`. O(V + E).
  *
  * @throws IllegalArgumentException if [maxDistance] is negative
  *

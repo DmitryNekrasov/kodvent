@@ -59,6 +59,8 @@ public fun <S> bfs(start: S, maxDistance: Int, neighbors: (state: S) -> Iterable
  * [bfs] from a single start. O(V + E).
  *
  * @throws IllegalArgumentException if [maxDistance] is negative
+ *
+ * @sample samples.GraphSamples.endlessStatesFromSeveralStarts
  */
 public fun <S> bfs(starts: Iterable<S>, maxDistance: Int, neighbors: (state: S) -> Iterable<S>): Map<S, Int> {
     require(maxDistance >= 0) { "maxDistance must not be negative, but was $maxDistance" }
@@ -87,8 +89,9 @@ public fun <S> bfs(starts: Iterable<S>, maxDistance: Int, neighbors: (state: S) 
  * reached is not in the map.
  *
  * [neighbors] returns the steps out of a state as `next to cost` pairs, with costs of zero or more. It is
- * called once for every reached state, when its cost is final. States, the bound on an endless space and
- * the order of the map are as in [bfs]. O((V + E) log(V + E)) for V reached states and E steps out of them.
+ * called once for every reached state, when its cost is final. States and the order of the map are as in
+ * [bfs], and in an endless space [neighbors] has to set a bound. O((V + E) log(V + E)) for V reached states
+ * and E steps out of them.
  *
  * @throws IllegalArgumentException if a step has a negative cost
  * @throws ArithmeticException if the cheapest cost of a reachable state exceeds [Int.MAX_VALUE]

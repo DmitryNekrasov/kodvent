@@ -76,6 +76,14 @@ class GraphSamples {
     }
 
     @Test
+    fun endlessStatesFromSeveralStarts() {
+        // Step 1 down or 1 up from 0 and from 10. The integers have no end, so only maxDistance stops the search
+        val reached = bfs(starts = listOf(0, 10), maxDistance = 2) { n -> listOf(n - 1, n + 1) }
+
+        assertEquals(listOf(-2, -1, 0, 1, 2, 8, 9, 10, 11, 12), reached.keys.sorted())
+    }
+
+    @Test
     fun severalStarts() {
         val map = listOf(
             "S...",

@@ -76,7 +76,7 @@ public fun <S> bfs(starts: Iterable<S>, maxDistance: Int, neighbors: (state: S) 
             for (next in neighbors(queue.removeFirst())) {
                 if (next !in distances) {
                     distances[next] = distance
-                    queue.addLast(next)
+                    if (distance < maxDistance) queue.addLast(next)
                 }
             }
         }

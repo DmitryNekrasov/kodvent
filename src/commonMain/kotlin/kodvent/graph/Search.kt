@@ -15,8 +15,8 @@ import kodvent.datastructures.Heap
  * not in the map, and the order of the map is unspecified.
  *
  * [neighbors] returns the states one step away from a state and is called once for every reached state.
- * The search visits every reachable state, so in an endless space [neighbors] has to set a bound. O(V + E)
- * for V reached states and E steps out of them.
+ * The search visits every reachable state, so in an endless space [neighbors] has to set a bound, unless the
+ * overload with `maxDistance` is used. O(V + E) for V reached states and E steps out of them.
  *
  * A state is any value with stable `equals` and `hashCode`, such as a `Position`, a data class or a list,
  * but not an array, which compares by identity. A state that is itself a collection needs a named
@@ -27,29 +27,56 @@ import kodvent.datastructures.Heap
  * @sample samples.GraphSamples.statesThatAreNotCells
  */
 public fun <S> bfs(start: S, neighbors: (state: S) -> Iterable<S>): Map<S, Int> =
-    bfs(starts = listOf(start), neighbors = neighbors)
+    bfs(start = start, maxDistance = Int.MAX_VALUE, neighbors = neighbors)
 
 /**
  * [Breadth-first search](https://en.wikipedia.org/wiki/Breadth-first_search) from all of [starts] at once,
  * each at 0: like [bfs] from a single start, but the distance of a state is to the nearest of them. A
- * repeated start counts once, and no starts give an empty map. A collection of starts fits both overloads,
- * so name the argument: `bfs(starts = sources) { ... }`. O(V + E).
+ * repeated start counts once, and no starts give an empty map. A collection of starts also fits the overload
+ * with a single start, so name the argument: `bfs(starts = sources) { ... }`. O(V + E).
  *
  * @sample samples.GraphSamples.severalStarts
  */
-public fun <S> bfs(starts: Iterable<S>, neighbors: (state: S) -> Iterable<S>): Map<S, Int> {
+public fun <S> bfs(starts: Iterable<S>, neighbors: (state: S) -> Iterable<S>): Map<S, Int> =
+    bfs(starts = starts, maxDistance = Int.MAX_VALUE, neighbors = neighbors)
+
+/**
+ * [Breadth-first search](https://en.wikipedia.org/wiki/Breadth-first_search) from [start] up to [maxDistance]
+ * steps: like [bfs] without a bound, but a state farther than [maxDistance] steps is not in the map, and
+ * [neighbors] is called only for the states closer than that, so the search ends in an endless space too.
+ * O(V + E).
+ *
+ * @throws IllegalArgumentException if [maxDistance] is negative
+ *
+ * @sample samples.GraphSamples.endlessStates
+ */
+public fun <S> bfs(start: S, maxDistance: Int, neighbors: (state: S) -> Iterable<S>): Map<S, Int> =
+    bfs(starts = listOf(start), maxDistance = maxDistance, neighbors = neighbors)
+
+/**
+ * [Breadth-first search](https://en.wikipedia.org/wiki/Breadth-first_search) from all of [starts] at once,
+ * each at 0, up to [maxDistance] steps: the starts are as in [bfs] without a bound, and [maxDistance] is as in
+ * [bfs] from a single start. A collection of starts also fits the overload with a single start, so name the
+ * argument: `bfs(starts = sources, maxDistance = 3) { ... }`. O(V + E).
+ *
+ * @throws IllegalArgumentException if [maxDistance] is negative
+ *
+ * @sample samples.GraphSamples.endlessStatesFromSeveralStarts
+ */
+public fun <S> bfs(starts: Iterable<S>, maxDistance: Int, neighbors: (state: S) -> Iterable<S>): Map<S, Int> {
+    require(maxDistance >= 0) { "maxDistance must not be negative, but was $maxDistance" }
     // Unlike a HashMap, a LinkedHashMap iterates in the same order on every platform.
     val distances = LinkedHashMap<S, Int>()
     val queue = ArrayDeque<S>()
     for (start in starts) if (distances.put(start, 0) == null) queue.addLast(start)
     var distance = 0
-    while (queue.isNotEmpty()) {
+    while (queue.isNotEmpty() && distance < maxDistance) {
         distance++
         repeat(queue.size) {
             for (next in neighbors(queue.removeFirst())) {
                 if (next !in distances) {
                     distances[next] = distance
-                    queue.addLast(next)
+                    if (distance < maxDistance) queue.addLast(next)
                 }
             }
         }
@@ -63,8 +90,9 @@ public fun <S> bfs(starts: Iterable<S>, neighbors: (state: S) -> Iterable<S>): M
  * reached is not in the map.
  *
  * [neighbors] returns the steps out of a state as `next to cost` pairs, with costs of zero or more. It is
- * called once for every reached state, when its cost is final. States, the bound on an endless space and
- * the order of the map are as in [bfs]. O((V + E) log(V + E)) for V reached states and E steps out of them.
+ * called once for every reached state, when its cost is final. States and the order of the map are as in
+ * [bfs], and in an endless space [neighbors] has to set a bound. O((V + E) log(V + E)) for V reached states
+ * and E steps out of them.
  *
  * @throws IllegalArgumentException if a step has a negative cost
  * @throws ArithmeticException if the cheapest cost of a reachable state exceeds [Int.MAX_VALUE]

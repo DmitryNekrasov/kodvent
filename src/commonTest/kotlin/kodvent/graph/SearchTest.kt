@@ -57,10 +57,16 @@ class SearchTest {
             val random = Random(seed)
             val graph = randomGraph(random, maxCost = 0)
             val starts = List(random.nextInt(0, 4)) { random.nextInt(graph.size) }
+            val maxDistance = random.nextInt(0, graph.size)
             val steps = bfs(starts = starts) { graph.steps(it) }
+            val near = bfs(starts = starts, maxDistance = maxDistance) { graph.steps(it) }
 
             assertEquals(floydWarshall(graph, starts, unitCosts = true), steps)
-            if (starts.size == 1) assertEquals(steps, bfs(starts.single()) { graph.steps(it) })
+            assertEquals(steps.filterValues { it <= maxDistance }, near)
+            if (starts.size == 1) {
+                assertEquals(steps, bfs(starts.single()) { graph.steps(it) })
+                assertEquals(near, bfs(starts.single(), maxDistance) { graph.steps(it) })
+            }
         }
     }
 
@@ -108,6 +114,43 @@ class SearchTest {
 
         assertEquals(length, steps[length])
         assertEquals(length + 1, steps.size)
+    }
+
+    @Test
+    fun `bfs stops at maxDistance in an endless space and does not call neighbors there`() {
+        val calls = mutableListOf<Int>()
+
+        val steps = bfs(0, maxDistance = 3) { state ->
+            calls += state
+            listOf(state + 1)
+        }
+
+        assertEquals(mapOf(0 to 0, 1 to 1, 2 to 2, 3 to 3), steps)
+        assertEquals(listOf(0, 1, 2), calls)
+    }
+
+    @Test
+    fun `bfs from several starts does not call neighbors at maxDistance`() {
+        val calls = mutableListOf<Int>()
+
+        val steps = bfs(starts = listOf(0, 10, 0), maxDistance = 1) { state ->
+            calls += state
+            listOf(state - 1, state + 1)
+        }
+
+        assertEquals(mapOf(0 to 0, 10 to 0, -1 to 1, 1 to 1, 9 to 1, 11 to 1), steps)
+        assertEquals(listOf(0, 10), calls)
+    }
+
+    @Test
+    fun `bfs with maxDistance 0 returns the starts and does not call neighbors`() {
+        assertEquals(mapOf(7 to 0), bfs(7, maxDistance = 0) { error("neighbors of $it") })
+        assertEquals(mapOf(1 to 0, 5 to 0), bfs(starts = listOf(1, 5), maxDistance = 0) { error("neighbors of $it") })
+    }
+
+    @Test
+    fun `bfs rejects a negative maxDistance`() {
+        assertFailsWith<IllegalArgumentException> { bfs(0, maxDistance = -1) { listOf(it + 1) } }
     }
 
     @Test

@@ -57,7 +57,7 @@ These are 16 lines of code, and the solution without the library takes 108. The 
 | Feature | Package | What you get | Complexity |
 |---------|---------|-------------|------------|
 | **Grid** | `kodvent.grid` | `Grid` / `MutableGrid` addressed by `Position(x, y)` or `grid[x, y]`, `Direction` and `Direction8`, `toGrid()` parsing, `neighbors`, `ray`, rotation, wrap-around | $O(1)$ cell access |
-| **Graph Search** | `kodvent.graph` | `bfs` and `dijkstra` over any state with a `neighbors` lambda, from one start or several, giving the distance to every reachable state | $O(V + E)$ and $O((V + E) \log (V + E))$ |
+| **Graph Search** | `kodvent.graph` | `bfs` and `dijkstra` over any state with a `neighbors` lambda, from one start or several, giving the distance to every reachable state or, for `bfs`, to every state within `maxDistance` steps | $O(V + E)$ and $O((V + E) \log (V + E))$ |
 | **Input** | `kodvent.input` | `sections()` splits the input lines at the empty ones, `ints()` and `longs()` return every integer of a line, whatever stands between them, negative ones included | $O(n)$ |
 | **Heap** | `kodvent.datastructures` | Binary min-heap with any `Comparator`: `push`, `pop`, `peek`, `replace`, `…OrNull` variants, `toHeap()` in $O(n)$ | $O(\log n)$ push/pop |
 | **Disjoint Set Union** | `kodvent.datastructures` | `find`, `union`, `connected`, `count` with path compression + union by rank, `isolate` in $O(n)$ | $O(\alpha(n))$ amortized |

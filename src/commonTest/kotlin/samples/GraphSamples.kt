@@ -7,6 +7,7 @@ package samples
 
 import kodvent.graph.bfs
 import kodvent.graph.dijkstra
+import kodvent.graph.dijkstraLong
 import kodvent.grid.Direction
 import kodvent.grid.Position
 import kodvent.grid.neighbors
@@ -136,5 +137,33 @@ class GraphSamples {
 
         // Three steps to the right in a row are not allowed, so the route goes through the 5
         assertEquals(9, costs.filterKeys { it.position == grid.positions.last() }.values.min())
+    }
+
+    @Test
+    fun costsBeyondInt() {
+        // Every level is a corridor of 5 rooms, and a step costs the cheapest walk through the level below
+        var step = 1L
+        repeat(16) {
+            step = dijkstraLong(0) { room ->
+                listOf(room - 1, room + 1).filter { it in 0..4 }.map { it to step }
+            }.getValue(4)
+        }
+
+        assertEquals(4_294_967_296, step)
+    }
+
+    @Test
+    fun costsBeyondIntFromSeveralStarts() {
+        // The declared type makes the literals Long
+        val edges: List<List<Pair<Int, Long>>> = listOf(
+            listOf(1 to 2_000_000_000),
+            listOf(2 to 2_000_000_000),
+            emptyList(),
+            listOf(1 to 1_000_000_000),
+        )
+
+        val costs = dijkstraLong(starts = listOf(0, 3)) { vertex -> edges[vertex] }
+
+        assertEquals(3_000_000_000, costs[2])
     }
 }

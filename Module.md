@@ -152,7 +152,7 @@ The loop over the 3 x 3 square with its bounds test is now [neighbors8][kodvent.
 
 ## Graph search
 
-The [kodvent.graph] package has [bfs][kodvent.graph.bfs] and [dijkstra][kodvent.graph.dijkstra]. They search over states of any kind: a `Position`, a data class, a pair, a number, anything with stable `equals` and `hashCode`. An array does not fit, because it is compared by identity. There is no graph to build. A lambda returns the neighbors of a state, and for `dijkstra` it returns every neighbor with the cost of the step. The result is a map from every state that can be reached to its distance from the start, so a state that cannot be reached is not in the map. With `maxDistance`, `bfs` also leaves out the states farther than that many steps.
+The [kodvent.graph] package has [bfs][kodvent.graph.bfs], [dijkstra][kodvent.graph.dijkstra] and [dijkstraLong][kodvent.graph.dijkstraLong], which is `dijkstra` with `Long` costs. They search over states of any kind: a `Position`, a data class, a pair, a number, anything with stable `equals` and `hashCode`. An array does not fit, because it is compared by identity. There is no graph to build. A lambda returns the neighbors of a state, and for `dijkstra` it returns every neighbor with the cost of the step. The result is a map from every state that can be reached to its distance from the start, so a state that cannot be reached is not in the map. With `maxDistance`, `bfs` also leaves out the states farther than that many steps.
 
 ```kotlin
 import kodvent.graph.*
@@ -176,9 +176,14 @@ val near = bfs(1, maxDistance = 3) { n -> listOf(2 * n, n + 1) }
 
 // Steps with costs: edges[vertex] is a list of pairs, the next vertex to the cost of the step
 val costs = dijkstra(0) { vertex -> edges[vertex] }
+
+// longEdges: List<List<Pair<Int, Long>>>, because the cheapest costs may not fit in an Int
+val longCosts = dijkstraLong(0) { vertex -> longEdges[vertex] }
 ```
 
 With a lambda that does not give the type of its parameter, a collection of starts also fits the overloads with a single start, so name the argument `starts =`.
+
+With `dijkstraLong` an `Int` cost is not converted, so write `cost.toLong()`. A literal needs the suffix `L` in a receiver, as in `dijkstraLong(start) { listOf(next to 1L).filter { ... } }`, and in a variable or a function without a declared type.
 
 A state does not have to be a cell. In [Factory](https://adventofcode.com/2025/day/10), day 10 of 2025, a machine has lights and buttons, and a button toggles some of the lights. Part 1 asks for the fewest presses that turn the lights from all off into a given pattern. A state is the set of lights that are on, kept as a bitmask. Without kodvent ([the original solution](https://github.com/DmitryNekrasov/AoC-2025/blob/247c7eeb1d5402221498fb397ce649527d125446/src/main/kotlin/day10/Day10.kt#L23-L40)):
 
@@ -705,7 +710,7 @@ A [Heap] with any comparator, a [DisjointSetUnion] with path compression and uni
 
 # Package kodvent.graph
 
-Shortest paths over states of any kind, where a lambda returns the neighbors of a state. [bfs] counts steps and [dijkstra] sums the costs of steps, from one start or from several.
+Shortest paths over states of any kind, where a lambda returns the neighbors of a state. [bfs] counts steps, [dijkstra] sums the costs of steps and [dijkstraLong] sums `Long` costs, from one start or from several.
 
 # Package kodvent.grid
 

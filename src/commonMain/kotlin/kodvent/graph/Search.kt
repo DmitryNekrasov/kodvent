@@ -98,6 +98,8 @@ public fun <S> bfs(starts: Iterable<S>, maxDistance: Int, neighbors: (state: S) 
  * @throws ArithmeticException if the cheapest cost of a reachable state exceeds [Int.MAX_VALUE]
  *
  * @sample samples.GraphSamples.dijkstraOnGraph
+ *
+ * @see dijkstraLong
  */
 public fun <S> dijkstra(start: S, neighbors: (state: S) -> Iterable<Pair<S, Int>>): Map<S, Int> =
     dijkstra(starts = listOf(start), neighbors = neighbors)
@@ -112,7 +114,10 @@ public fun <S> dijkstra(start: S, neighbors: (state: S) -> Iterable<Pair<S, Int>
  * @throws ArithmeticException if the cheapest cost of a reachable state exceeds [Int.MAX_VALUE]
  *
  * @sample samples.GraphSamples.dijkstraOverStates
+ *
+ * @see dijkstraLong
  */
+@Suppress("DuplicatedCode")
 public fun <S> dijkstra(starts: Iterable<S>, neighbors: (state: S) -> Iterable<Pair<S, Int>>): Map<S, Int> {
     val costs = LinkedHashMap<S, Int>()
     val heap = Heap<Entry<S>>(byCost)
@@ -136,10 +141,73 @@ public fun <S> dijkstra(starts: Iterable<S>, neighbors: (state: S) -> Iterable<P
             }
         }
     }
-    overflowed?.forEach { if (it !in costs) throw ArithmeticException("The cost of $it exceeds Int.MAX_VALUE") }
+    overflowed?.forEach {
+        if (it !in costs) {
+            throw ArithmeticException("The cost of $it exceeds Int.MAX_VALUE: use dijkstraLong with Long costs")
+        }
+    }
+    return costs
+}
+
+/**
+ * [Dijkstra's algorithm](https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm) from [start] with [Long] costs:
+ * like [dijkstra], for costs or sums of costs that do not fit in an [Int]. An [Int] cost is not converted, so
+ * write `cost.toLong()`. A literal needs the suffix `L` in a receiver, as in `listOf(next to 1L).filter { ... }`,
+ * and in a variable or a function without a declared type. O((V + E) log(V + E)).
+ *
+ * @throws IllegalArgumentException if a step has a negative cost
+ * @throws ArithmeticException if the cheapest cost of a reachable state exceeds [Long.MAX_VALUE]
+ *
+ * @sample samples.GraphSamples.costsBeyondInt
+ */
+public fun <S> dijkstraLong(start: S, neighbors: (state: S) -> Iterable<Pair<S, Long>>): Map<S, Long> =
+    dijkstraLong(starts = listOf(start), neighbors = neighbors)
+
+/**
+ * [Dijkstra's algorithm](https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm) from all of [starts] at once,
+ * each at 0: like [dijkstraLong] from a single start, but the cost of a state is the cheapest from any of them.
+ * A repeated start counts once, and no starts give an empty map. A collection of starts fits both overloads,
+ * so name the argument: `dijkstraLong(starts = sources) { ... }`. O((V + E) log(V + E)).
+ *
+ * @throws IllegalArgumentException if a step has a negative cost
+ * @throws ArithmeticException if the cheapest cost of a reachable state exceeds [Long.MAX_VALUE]
+ *
+ * @sample samples.GraphSamples.costsBeyondIntFromSeveralStarts
+ */
+@Suppress("DuplicatedCode")
+public fun <S> dijkstraLong(starts: Iterable<S>, neighbors: (state: S) -> Iterable<Pair<S, Long>>): Map<S, Long> {
+    // Not one loop for both cost types: dijkstra on this Long loop was two to three times slower on Kotlin/JS,
+    // where a Long is an object.
+    val costs = LinkedHashMap<S, Long>()
+    val heap = Heap<LongEntry<S>>(byLongCost)
+    var overflowed: MutableSet<S>? = null
+    for (start in starts) if (costs.put(start, 0L) == null) heap.push(LongEntry(0L, start))
+    while (heap.isNotEmpty()) {
+        val entry = heap.pop()
+        val state = entry.state
+        val cost = entry.cost
+        if (cost > costs.getValue(state)) continue
+        for ((next, step) in neighbors(state)) {
+            require(step >= 0) { "The step from $state to $next has a negative cost: $step" }
+            val candidate = cost + step
+            val known = costs[next]
+            // A negative sum of non-negative terms is an overflow. It is an error only if no other path reaches next.
+            if (candidate < 0) {
+                if (known == null) overflowed = (overflowed ?: mutableSetOf()).apply { add(next) }
+            } else if (known == null || candidate < known) {
+                costs[next] = candidate
+                heap.push(LongEntry(candidate, next))
+            }
+        }
+    }
+    overflowed?.forEach { if (it !in costs) throw ArithmeticException("The cost of $it exceeds Long.MAX_VALUE") }
     return costs
 }
 
 private class Entry<S>(val cost: Int, val state: S)
 
 private val byCost = Comparator<Entry<*>> { a, b -> a.cost.compareTo(b.cost) }
+
+private class LongEntry<S>(val cost: Long, val state: S)
+
+private val byLongCost = Comparator<LongEntry<*>> { a, b -> a.cost.compareTo(b.cost) }

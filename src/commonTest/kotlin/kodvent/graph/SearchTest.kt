@@ -169,15 +169,23 @@ class SearchTest {
     }
 
     @Test
-    fun `dijkstra agrees with Floyd-Warshall on random graphs`() {
+    fun `dijkstra and dijkstraLong agree with Floyd-Warshall on random graphs`() {
+        // Every sum is at most 8 steps of 9, 7 on a cheapest path to a state and 1 out of it, so none overflows.
+        val factor = Long.MAX_VALUE / 72
         for (seed in 0..<300) {
             val random = Random(seed)
             val graph = randomGraph(random, maxCost = 9)
             val starts = List(random.nextInt(0, 4)) { random.nextInt(graph.size) }
             val costs = dijkstra(starts = starts) { graph.edges[it] }
+            val longEdges = graph.edges.map { out -> out.map { (next, step) -> next to step * factor } }
+            val longCosts = dijkstraLong(starts = starts) { longEdges[it] }
 
             assertEquals(floydWarshall(graph, starts, unitCosts = false), costs)
-            if (starts.size == 1) assertEquals(costs, dijkstra(starts.single()) { graph.edges[it] })
+            assertEquals(costs.mapValues { it.value * factor }, longCosts)
+            if (starts.size == 1) {
+                assertEquals(costs, dijkstra(starts.single()) { graph.edges[it] })
+                assertEquals(longCosts, dijkstraLong(starts.single()) { longEdges[it] })
+            }
         }
     }
 
@@ -219,7 +227,8 @@ class SearchTest {
         val beyond = listOf(listOf(1 to Int.MAX_VALUE), listOf(2 to 1), emptyList())
 
         assertEquals(Int.MAX_VALUE, dijkstra(0) { farthest[it] }[1])
-        assertFailsWith<ArithmeticException> { dijkstra(0) { beyond[it] } }
+        val failure = assertFailsWith<ArithmeticException> { dijkstra(0) { beyond[it] } }
+        assertEquals("The cost of 2 exceeds Int.MAX_VALUE: use dijkstraLong with Long costs", failure.message)
     }
 
     @Test
@@ -283,5 +292,89 @@ class SearchTest {
 
         assertEquals(2 * length, costs[length])
         assertEquals(length + 1, costs.size)
+    }
+
+    @Test
+    fun `dijkstraLong takes integer literals as costs`() {
+        assertEquals(mapOf(0 to 0L, 1 to 5L), dijkstraLong(0) { if (it == 0) listOf(1 to 5) else emptyList() })
+    }
+
+    @Test
+    fun `dijkstraLong calls neighbors once for every reached state even when a cost is lowered`() {
+        // 4_294_967_296 is 0 as an Int, so a comparator that narrowed costs to Int would pop vertex 1 too early.
+        val edges = listOf(
+            listOf(1 to 4_294_967_296L, 2 to 1L),
+            listOf(3 to 1L),
+            listOf(1 to 1L, 3 to 20L),
+            listOf(1 to 0L),
+        )
+        val calls = mutableMapOf<Int, Int>()
+
+        val costs = dijkstraLong(0) { vertex ->
+            calls[vertex] = (calls[vertex] ?: 0) + 1
+            edges[vertex]
+        }
+
+        assertEquals(mapOf(0 to 0L, 1 to 2L, 2 to 1L, 3 to 3L), costs)
+        assertEquals(mapOf(0 to 1, 1 to 1, 2 to 1, 3 to 1), calls)
+    }
+
+    @Test
+    fun `dijkstraLong counts a repeated start once`() {
+        val calls = mutableMapOf<Int, Int>()
+
+        val costs = dijkstraLong(starts = listOf(0, 0, 1)) { vertex ->
+            calls[vertex] = (calls[vertex] ?: 0) + 1
+            listOf(vertex + 1 to 5_000_000_000L).filter { it.first <= 2 }
+        }
+
+        assertEquals(mapOf(0 to 0L, 1 to 0L, 2 to 5_000_000_000L), costs)
+        assertEquals(mapOf(0 to 1, 1 to 1, 2 to 1), calls)
+    }
+
+    @Test
+    fun `dijkstraLong rejects a negative cost`() {
+        assertFailsWith<IllegalArgumentException> { dijkstraLong(0) { listOf(1 to -1L) } }
+    }
+
+    @Test
+    fun `dijkstraLong reaches the largest Long and throws beyond it`() {
+        val farthest = listOf(listOf(1 to Long.MAX_VALUE), emptyList())
+        val beyond = listOf(listOf(1 to Long.MAX_VALUE), listOf(2 to 1L), emptyList())
+
+        assertEquals(Long.MAX_VALUE, dijkstraLong(0) { farthest[it] }[1])
+        val failure = assertFailsWith<ArithmeticException> { dijkstraLong(0) { beyond[it] } }
+        assertEquals("The cost of 2 exceeds Long.MAX_VALUE", failure.message)
+    }
+
+    @Test
+    fun `dijkstraLong throws when the state beyond the largest Long is null`() {
+        assertFailsWith<ArithmeticException> {
+            dijkstraLong<Int?>(0) { if (it == 0) listOf(1 to Long.MAX_VALUE) else listOf(null to 1L) }
+        }
+    }
+
+    @Test
+    fun `dijkstraLong rejects a negative step back into a finished state`() {
+        assertFailsWith<IllegalArgumentException> {
+            dijkstraLong(0) { if (it == 0) listOf(1 to 1L) else listOf(0 to -1L) }
+        }
+    }
+
+    @Test
+    fun `dijkstraLong ignores an overflowing step to a state that a cheaper path reaches later`() {
+        val edges = listOf(listOf(1 to 1L, 2 to 2L), listOf(3 to Long.MAX_VALUE), listOf(3 to 1L), emptyList())
+
+        assertEquals(mapOf(0 to 0L, 1 to 1L, 2 to 2L, 3 to 3L), dijkstraLong(0) { edges[it] })
+    }
+
+    @Test
+    fun `dijkstraLong takes a list as a single state when the argument is named start`() {
+        val costs = dijkstraLong(start = listOf(0, 0)) { (x, y) ->
+            listOf(listOf(x + 1, y) to 2L, listOf(x, y + 1) to 3L).filter { (next, _) -> next.max() <= 2 }
+        }
+
+        assertEquals(10L, costs[listOf(2, 2)])
+        assertEquals(9, costs.size)
     }
 }

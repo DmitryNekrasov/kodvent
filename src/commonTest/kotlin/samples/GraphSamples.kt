@@ -142,14 +142,11 @@ class GraphSamples {
     @Test
     fun costsBeyondInt() {
         // Every level is a corridor of 5 rooms, and a step costs the cheapest walk through the level below
-        var step = 1L
-        repeat(16) {
-            step = dijkstraLong(0) { room ->
-                listOf(room - 1, room + 1).filter { it in 0..4 }.map { it to step }
-            }.getValue(4)
+        val walk = (1..16).fold(1L) { step, _ ->
+            dijkstraLong(0) { room -> listOf(room - 1, room + 1).filter { it in 0..4 }.map { it to step } }.getValue(4)
         }
 
-        assertEquals(4_294_967_296, step)
+        assertEquals(4_294_967_296, walk)
     }
 
     @Test

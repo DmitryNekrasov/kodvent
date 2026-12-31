@@ -437,19 +437,17 @@ class SearchTest {
 
     @Test
     fun `aStar takes the larger cost first among equal sums and does not take a state again at the same cost`() {
-        // The sums of 1 and 2 are 5 + 0 and 3 + 2. The step from 2 reaches 1 at the cost 5 again.
         for (steps in listOf(listOf(2 to 3, 1 to 5), listOf(1 to 5, 2 to 3))) {
             val edges = listOf(steps, emptyList(), listOf(1 to 2))
 
             assertEquals(null to listOf(0, 1, 2), costAndCalls(edges, estimates = listOf(0, 0, 2), goal = null))
-            // With the sum 5 at the start too, 1 and 2 are compared before they reach the heap.
+            // With the estimate 5 the start has the sum of 1 and 2, so they are compared before they reach the heap.
             assertEquals(null to listOf(0, 1, 2), costAndCalls(edges, estimates = listOf(5, 0, 2), goal = null))
         }
     }
 
     @Test
     fun `aStar takes the states in the order of cost plus estimate when a step lowers the sum`() {
-        // The sums of 1, 2 and 3 are 5, 7 and 9, all below the 10 of the start.
         for (steps in listOf(listOf(1 to 1, 2 to 1, 3 to 1), listOf(3 to 1, 2 to 1, 1 to 1))) {
             val edges = listOf(steps, emptyList(), emptyList(), listOf(4 to 9))
 
@@ -459,7 +457,7 @@ class SearchTest {
 
     @Test
     fun `aStar takes a state once when neighbors returns it twice with the cheaper step second`() {
-        // The sums of 1 are 5 and 3, both below the 13 of the start.
+        // The sums 5 and 3 of 1 are below the 13 of the start, so the cheaper step replaces the node to take next.
         val edges = listOf(listOf(1 to 5, 1 to 3), listOf(2 to 10))
 
         assertEquals(13 to listOf(0, 1), costAndCalls(edges, estimates = listOf(13, 0, 0), goal = 2))
@@ -508,7 +506,6 @@ class SearchTest {
 
     @Test
     fun `aStar does not detect an estimate above the real cost`() {
-        // The cheapest path costs 8 and goes through 1, but the sum of 1 is 3 + 9, and the sum of the goal is 10 + 1.
         val edges = listOf(listOf(2 to 10, 1 to 3), listOf(2 to 5))
         val estimates = listOf(0, 9, 1)
 
@@ -591,8 +588,7 @@ class SearchTest {
 
     @Test
     fun `aStar compares sums beyond the largest Int exactly`() {
-        // If the sums of 1, 2 and 3 all counted as the largest Int, 2 would be taken at 10 before 1 lowers it to 2.
-        // With 4 listed first, a comparison by subtraction would overflow for 0 and 2, and 1 would be taken before 4.
+        // Wrapped sums or differences would take 1 before 4, and sums capped at the largest Int would take 2 before 1.
         val edges = listOf(listOf(4 to 5, 2 to 10, 1 to 1), listOf(2 to 1), listOf(3 to 1), emptyList(), emptyList())
         val estimates = listOf(0, Int.MAX_VALUE, Int.MAX_VALUE, Int.MAX_VALUE, 0)
 

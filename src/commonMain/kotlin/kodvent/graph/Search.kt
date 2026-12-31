@@ -258,8 +258,6 @@ public fun <S> aStar(
     estimate: (state: S) -> Int,
     neighbors: (state: S) -> Iterable<Pair<S, Int>>
 ): Int? {
-    // Not a map of costs as in dijkstra: a node is the value of the map and the entry of the heap, so estimate
-    // is called once for a state and a replaced entry is known without a lookup.
     val nodes = HashMap<S, Node<S>>()
     val heap = Heap<Node<S>>(byPriority)
     var overflowed: MutableSet<S>? = null
@@ -270,9 +268,8 @@ public fun <S> aStar(
             heap.push(node)
         }
     }
-    // The node to take next, when it is known without the heap. Taking it without a push and a pop made searches
-    // about 10% faster on the JVM. No node of the heap is before front ?: node. A new node is pushed only if it is
-    // after front ?: node. Otherwise it becomes front, and the old front, which is not before it, is pushed.
+    // The node to take next, when it is known without the heap: no node of the heap is before front ?: node.
+    // Taking it without a push and a pop made searches about 10% faster on the JVM.
     var front: Node<S>? = null
     while (true) {
         val node = front ?: heap.popOrNull() ?: break
@@ -324,8 +321,7 @@ private class Node<S>(val state: S, val cost: Int, val estimate: Int) {
     var replaced = false
 }
 
-// Of two nodes with the same priority, the one with the larger cost goes first, because it has the smaller estimate.
-// With the Manhattan distance on an open grid many cells have the same priority, and the search then follows one path.
+// With equal priorities the larger cost has the smaller estimate, so where many states tie the search follows one path.
 private val byPriority = Comparator<Node<*>> { a, b ->
     if (a.priority != b.priority) a.priority.compareTo(b.priority) else b.cost.compareTo(a.cost)
 }

@@ -33,6 +33,6 @@ class EnumeratorSamples {
         for ((from, to) in edges) graph[from] += to
 
         // you is 0, bbb is 1, ccc is 2 and out is 3
-        assertEquals(listOf(listOf(1, 2), listOf(3), listOf(3), emptyList()), graph)
+        assertEquals(listOf(listOf(1, 2), listOf(3), listOf(3), emptyList<Int>()), graph)
     }
 }

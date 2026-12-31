@@ -563,7 +563,9 @@ class SearchTest {
 
     @Test
     fun `aStar ignores an overflowing step to a state that already costs less`() {
-        assertNull(aStar(0, isGoal = { false }, estimate = { 0 }) { listOf(1 - it to 2_000_000_000) })
+        val edges = listOf(listOf(1 to 2_000_000_000), listOf(0 to 2_000_000_000))
+
+        assertEquals(null to listOf(0, 1), costAndCalls(edges, estimates = listOf(0, 0), goal = null))
     }
 
     @Test

@@ -243,7 +243,7 @@ public fun <S> aStar(
  * [A* search](https://en.wikipedia.org/wiki/A%2A_search_algorithm) from all of [starts] at once, each at 0:
  * like [aStar] from a single start, but the cost is the cheapest from any of them. A repeated start counts
  * once, and no starts give `null`. A collection of starts fits both overloads, so name the argument:
- * `aStar(starts = sources, ...)`.
+ * `aStar(starts = sources, ...)`. O((V + E) log(V + E)) under the same condition.
  *
  * @throws IllegalArgumentException if [neighbors] returns a negative cost or [estimate] returns a negative number
  * @throws ArithmeticException if no goal is found and the cheapest cost of a reachable state exceeds [Int.MAX_VALUE]

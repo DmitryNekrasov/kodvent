@@ -4,8 +4,8 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
 
 plugins {
-    kotlin("multiplatform") version "2.4.21"
-    kotlin("plugin.power-assert") version "2.4.21"
+    kotlin("multiplatform") version "2.5.0"
+    kotlin("plugin.power-assert") version "2.5.0"
     id("org.jetbrains.dokka") version "2.3.0"
     id("com.gradleup.nmcp") version "1.6.2"
     id("com.gradleup.nmcp.aggregation") version "1.6.2"
@@ -47,7 +47,6 @@ kotlin {
         browser()
     }
 
-    @OptIn(ExperimentalWasmDsl::class)
     wasmJs {
         nodejs()
         browser()
@@ -55,7 +54,7 @@ kotlin {
 
     @OptIn(ExperimentalWasmDsl::class)
     wasmWasi {
-        nodejs()
+        wasmtime()
     }
 
     // Native - Linux
@@ -74,7 +73,6 @@ kotlin {
     iosSimulatorArm64()
 
     // Native - watchOS
-    watchosArm32()
     watchosArm64()
     watchosSimulatorArm64()
 

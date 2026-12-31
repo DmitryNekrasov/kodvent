@@ -9,6 +9,7 @@ import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertNull
 
 class SearchTest {
 
@@ -40,6 +41,22 @@ class SearchTest {
         return (0..<graph.size)
             .associateWith { to -> starts.minOfOrNull { cost[it][to] } ?: infinity }
             .filterValues { it < infinity }
+    }
+
+    private fun cheapest(graph: Graph, starts: List<Int>, goals: Set<Int>): Int? =
+        floydWarshall(graph, starts, unitCosts = false).filterKeys { it in goals }.values.minOrNull()
+
+    private fun costAndCalls(
+        edges: List<List<Pair<Int, Int>>>,
+        estimates: List<Int>,
+        goal: Int?
+    ): Pair<Int?, List<Int>> {
+        val calls = mutableListOf<Int>()
+        val cost = aStar(0, isGoal = { it == goal }, estimate = { estimates[it] }) { vertex ->
+            calls += vertex
+            edges[vertex]
+        }
+        return cost to calls
     }
 
     @Test
@@ -376,5 +393,226 @@ class SearchTest {
 
         assertEquals(10L, costs[listOf(2, 2)])
         assertEquals(9, costs.size)
+    }
+
+    @Test
+    fun `aStar agrees with Floyd-Warshall on random graphs`() {
+        for (seed in 0..<300) {
+            val random = Random(seed)
+            val graph = randomGraph(random, maxCost = 9)
+            val starts = List(random.nextInt(0, 4)) { random.nextInt(graph.size) }
+            val goals = List(random.nextInt(0, 3)) { random.nextInt(graph.size) }.toSet()
+            val exact = List(graph.size) { cheapest(graph, listOf(it), goals) ?: Int.MAX_VALUE }
+
+            // All 3 estimates are consistent, so no state is taken twice.
+            for (estimates in listOf(exact.map { 0 }, exact, exact.map { it / 2 })) {
+                val calls = mutableListOf<Int>()
+                val cost = aStar(starts = starts, isGoal = goals::contains, estimate = estimates::get) { vertex ->
+                    calls += vertex
+                    graph.edges[vertex]
+                }
+
+                assertEquals(cheapest(graph, starts, goals), cost)
+                assertEquals(calls.distinct(), calls)
+                if (starts.size == 1) {
+                    assertEquals(cost, aStar(starts.single(), goals::contains, estimates::get) { graph.edges[it] })
+                }
+            }
+        }
+    }
+
+    @Test
+    fun `aStar agrees with Floyd-Warshall when the estimate is a lower bound but not consistent`() {
+        for (seed in 0..<300) {
+            val random = Random(seed)
+            // Most long steps cost more than a path of shorter steps to the same vertex, so costs are often lowered.
+            val edges = List(9) { from -> (from + 1..8).map { it to (it - from) * (it - from) + random.nextInt(4) } }
+            val graph = Graph(9, edges)
+            val exact = List(9) { floydWarshall(graph, listOf(it), unitCosts = false).getValue(8) }
+            val estimates = exact.map { if (random.nextBoolean()) it else 0 }
+
+            assertEquals(exact[0], aStar(0, isGoal = { it == 8 }, estimate = estimates::get) { graph.edges[it] })
+        }
+    }
+
+    @Test
+    fun `aStar takes the larger cost first among equal sums and does not take a state again at the same cost`() {
+        // The sums of 1 and 2 are 5 + 0 and 3 + 2. The step from 2 reaches 1 at the cost 5 again.
+        for (steps in listOf(listOf(2 to 3, 1 to 5), listOf(1 to 5, 2 to 3))) {
+            val edges = listOf(steps, emptyList(), listOf(1 to 2))
+
+            assertEquals(null to listOf(0, 1, 2), costAndCalls(edges, estimates = listOf(0, 0, 2), goal = null))
+            // With the sum 5 at the start too, 1 and 2 are compared before they reach the heap.
+            assertEquals(null to listOf(0, 1, 2), costAndCalls(edges, estimates = listOf(5, 0, 2), goal = null))
+        }
+    }
+
+    @Test
+    fun `aStar takes the states in the order of cost plus estimate when a step lowers the sum`() {
+        // The sums of 1, 2 and 3 are 5, 7 and 9, all below the 10 of the start.
+        for (steps in listOf(listOf(1 to 1, 2 to 1, 3 to 1), listOf(3 to 1, 2 to 1, 1 to 1))) {
+            val edges = listOf(steps, emptyList(), emptyList(), listOf(4 to 9))
+
+            assertEquals(10 to listOf(0, 1, 2, 3), costAndCalls(edges, estimates = listOf(10, 4, 6, 8, 0), goal = 4))
+        }
+    }
+
+    @Test
+    fun `aStar takes a state once when neighbors returns it twice with the cheaper step second`() {
+        // The sums of 1 are 5 and 3, both below the 13 of the start.
+        val edges = listOf(listOf(1 to 5, 1 to 3), listOf(2 to 10))
+
+        assertEquals(13 to listOf(0, 1), costAndCalls(edges, estimates = listOf(13, 0, 0), goal = 2))
+    }
+
+    @Test
+    fun `aStar with estimate 0 calls its functions once for every reached state even when a cost is lowered`() {
+        val edges = listOf(listOf(1 to 10, 2 to 1), listOf(3 to 1), listOf(1 to 1, 3 to 20), listOf(1 to 0))
+        val tested = mutableListOf<Int>()
+        val estimated = mutableListOf<Int>()
+        val expanded = mutableListOf<Int>()
+
+        val cost = aStar(
+            start = 0,
+            isGoal = { state -> false.also { tested += state } },
+            estimate = { state -> 0.also { estimated += state } },
+        ) { state ->
+            expanded += state
+            edges[state]
+        }
+
+        assertNull(cost)
+        assertEquals(listOf(0, 2, 1, 3), tested)
+        assertEquals(listOf(0, 1, 2, 3), estimated)
+        assertEquals(listOf(0, 2, 1, 3), expanded)
+    }
+
+    @Test
+    fun `aStar counts a repeated start once and takes the starts by their estimates`() {
+        val estimated = mutableListOf<Int>()
+        val calls = mutableListOf<Int>()
+
+        val cost = aStar(
+            starts = listOf(0, 10, 10, 5),
+            isGoal = { it == 12 },
+            estimate = { state -> (12 - state).also { estimated += state } },
+        ) { state ->
+            calls += state
+            listOf(state + 1 to 2)
+        }
+
+        assertEquals(4, cost)
+        assertEquals(listOf(0, 10, 5, 11, 12), estimated)
+        assertEquals(listOf(10, 11), calls)
+    }
+
+    @Test
+    fun `aStar does not detect an estimate above the real cost`() {
+        // The cheapest path costs 8 and goes through 1, but the sum of 1 is 3 + 9, and the sum of the goal is 10 + 1.
+        val edges = listOf(listOf(2 to 10, 1 to 3), listOf(2 to 5))
+        val estimates = listOf(0, 9, 1)
+
+        assertEquals(10, aStar(0, isGoal = { it == 2 }, estimate = estimates::get) { edges[it] })
+    }
+
+    @Test
+    fun `aStar rejects a negative step out of the start and back into a finished state`() {
+        val first = assertFailsWith<IllegalArgumentException> {
+            aStar(0, isGoal = { false }, estimate = { 0 }) { listOf(1 to -1) }
+        }
+        val back = assertFailsWith<IllegalArgumentException> {
+            aStar(0, isGoal = { false }, estimate = { 0 }) { if (it == 0) listOf(1 to 1) else listOf(0 to -1) }
+        }
+
+        assertEquals("The step from 0 to 1 has a negative cost: -1", first.message)
+        assertEquals("The step from 1 to 0 has a negative cost: -1", back.message)
+    }
+
+    @Test
+    fun `aStar rejects a negative estimate of a start and of a state that is never taken`() {
+        val ofStart = assertFailsWith<IllegalArgumentException> {
+            aStar(0, isGoal = { false }, estimate = { -1 }) { emptyList() }
+        }
+        val neverTaken = assertFailsWith<IllegalArgumentException> {
+            aStar(0, isGoal = { it == 1 }, estimate = { if (it == 2) -1 else 0 }) { listOf(2 to 5, 1 to 1) }
+        }
+
+        assertEquals("The estimate of 0 is negative: -1", ofStart.message)
+        assertEquals("The estimate of 2 is negative: -1", neverTaken.message)
+    }
+
+    @Test
+    fun `aStar reaches the largest Int and throws beyond it`() {
+        val edges = listOf(listOf(1 to Int.MAX_VALUE), listOf(2 to 1))
+
+        assertEquals(Int.MAX_VALUE, aStar(0, isGoal = { it == 1 }, estimate = { 0 }) { edges[it] })
+        val failure = assertFailsWith<ArithmeticException> {
+            aStar(0, isGoal = { it == 2 }, estimate = { 0 }) { edges[it] }
+        }
+        assertEquals("The cost of 2 exceeds Int.MAX_VALUE", failure.message)
+    }
+
+    @Test
+    fun `aStar throws when the state beyond the largest Int is null`() {
+        assertFailsWith<ArithmeticException> {
+            aStar<Int?>(0, isGoal = { false }, estimate = { 0 }) {
+                if (it == 0) listOf(1 to Int.MAX_VALUE) else listOf(null to 1)
+            }
+        }
+    }
+
+    @Test
+    fun `aStar ignores an overflowing step to a state that already costs less`() {
+        assertNull(aStar(0, isGoal = { false }, estimate = { 0 }) { listOf(1 - it to 2_000_000_000) })
+    }
+
+    @Test
+    fun `aStar throws when only some of the states beyond the largest Int are reached later`() {
+        val edges = mapOf(
+            0 to listOf(1 to 1, 2 to 2),
+            1 to listOf(3 to Int.MAX_VALUE, 4 to Int.MAX_VALUE, 5 to Int.MAX_VALUE),
+            2 to listOf(3 to 1, 5 to 1),
+        )
+
+        val failure = assertFailsWith<ArithmeticException> {
+            aStar(0, isGoal = { false }, estimate = { 0 }) { edges[it].orEmpty() }
+        }
+        assertEquals("The cost of 4 exceeds Int.MAX_VALUE", failure.message)
+    }
+
+    @Test
+    fun `aStar returns the cost of a goal when the cost of another state is beyond the largest Int`() {
+        val edges = listOf(listOf(1 to 1, 3 to 5), listOf(2 to Int.MAX_VALUE))
+
+        assertEquals(5, aStar(0, isGoal = { it == 3 }, estimate = { 0 }) { edges[it] })
+    }
+
+    @Test
+    fun `aStar compares sums beyond the largest Int exactly`() {
+        // If the sums of 1, 2 and 3 all counted as the largest Int, 2 would be taken at 10 before 1 lowers it to 2.
+        // With 4 listed first, a comparison by subtraction would overflow for 0 and 2, and 1 would be taken before 4.
+        val edges = listOf(listOf(4 to 5, 2 to 10, 1 to 1), listOf(2 to 1), listOf(3 to 1), emptyList(), emptyList())
+        val estimates = listOf(0, Int.MAX_VALUE, Int.MAX_VALUE, Int.MAX_VALUE, 0)
+
+        assertEquals(null to listOf(0, 4, 1, 2, 3), costAndCalls(edges, estimates, goal = null))
+    }
+
+    @Test
+    fun `aStar takes null as a state`() {
+        assertEquals(4, aStar<Int?>(null, isGoal = { it == 1 }, estimate = { 0 }) { listOf(1 to 4) })
+        assertEquals(3, aStar<Int?>(0, isGoal = { it == null }, estimate = { 0 }) { listOf(null to 3) })
+    }
+
+    @Test
+    fun `aStar takes a list as a single state when the argument is named start`() {
+        var calls = 0
+
+        val cost = aStar(start = listOf(0, 0), isGoal = { it == listOf(2, 2) }, estimate = { 0 }) { (x, y) ->
+            calls++
+            listOf(listOf(x + 1, y) to 2, listOf(x, y + 1) to 3).filter { (next, _) -> next.max() <= 2 }
+        }
+
+        assertEquals(10, cost)
+        assertEquals(8, calls)
     }
 }

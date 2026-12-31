@@ -5,6 +5,7 @@
 
 package samples
 
+import kodvent.graph.aStar
 import kodvent.graph.bfs
 import kodvent.graph.dijkstra
 import kodvent.graph.dijkstraLong
@@ -162,5 +163,52 @@ class GraphSamples {
         val costs = dijkstraLong(starts = listOf(0, 3)) { vertex -> edges[vertex] }
 
         assertEquals(3_000_000_000, costs[2])
+    }
+
+    @Test
+    fun aStarOverStates() {
+        // The fewest instructions that bring every robot to a shelter. One instruction moves all the robots
+        val maze = listOf(
+            "#########",
+            "#@..#@..#",
+            "###.#.###",
+            "###S#S###",
+            "#########",
+        ).toGrid()
+
+        // An instruction moves a robot by 1 cell at most, so the largest distance to a shelter is a lower bound
+        val toShelter = bfs(starts = maze.positionsOf('S')) { p -> maze.neighbors(p).filter { maze[it] != '#' } }
+        fun estimate(robots: List<Position>) = robots.maxOf { toShelter.getValue(it) }
+
+        val instructions = aStar(
+            start = maze.positionsOf('@'),
+            isGoal = { estimate(it) == 0 },
+            estimate = ::estimate,
+        ) { robots ->
+            Direction.entries.map { direction ->
+                robots.map { robot -> (robot + direction).takeIf { maze[it] != '#' } ?: robot } to 1
+            }
+        }
+
+        assertEquals(5, instructions)
+    }
+
+    @Test
+    fun aStarFromSeveralStarts() {
+        val maze = listOf(
+            ".S#E.",
+            "..#..",
+            "....S",
+        ).toGrid()
+        val end = maze.positionOf('E')
+
+        // The S nearer to E is behind a wall, so the path comes from the other one
+        val steps = aStar(
+            starts = maze.positionsOf('S'),
+            isGoal = { it == end },
+            estimate = { it.manhattanDistanceTo(end) },
+        ) { p -> maze.neighbors(p).filter { maze[it] != '#' }.map { it to 1 } }
+
+        assertEquals(3, steps)
     }
 }

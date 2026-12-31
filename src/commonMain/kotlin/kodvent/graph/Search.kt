@@ -100,6 +100,7 @@ public fun <S> bfs(starts: Iterable<S>, maxDistance: Int, neighbors: (state: S) 
  * @sample samples.GraphSamples.dijkstraOnGraph
  *
  * @see dijkstraLong
+ * @see aStar
  */
 public fun <S> dijkstra(start: S, neighbors: (state: S) -> Iterable<Pair<S, Int>>): Map<S, Int> =
     dijkstra(starts = listOf(start), neighbors = neighbors)
@@ -116,6 +117,7 @@ public fun <S> dijkstra(start: S, neighbors: (state: S) -> Iterable<Pair<S, Int>
  * @sample samples.GraphSamples.dijkstraOverStates
  *
  * @see dijkstraLong
+ * @see aStar
  */
 @Suppress("DuplicatedCode")
 public fun <S> dijkstra(starts: Iterable<S>, neighbors: (state: S) -> Iterable<Pair<S, Int>>): Map<S, Int> {
@@ -204,6 +206,106 @@ public fun <S> dijkstraLong(starts: Iterable<S>, neighbors: (state: S) -> Iterab
     return costs
 }
 
+/**
+ * [A* search](https://en.wikipedia.org/wiki/A%2A_search_algorithm) from [start]: returns the cost of a
+ * cheapest path from [start] to a goal, or `null` if no goal can be reached. To return `null` the search
+ * visits every reachable state. In an endless space [neighbors] has to set a bound, unless a goal can be
+ * reached and every step costs at least 1.
+ *
+ * [estimate] returns a number of zero or more that is not greater than the cost of a cheapest path from the
+ * state to a goal. A higher number is not detected, and the result may then be greater than the cheapest
+ * cost. For a state from which no goal can be reached, any number from 0 to [Int.MAX_VALUE] is correct. With
+ * `estimate = { 0 }` the search is [dijkstra] that stops at a goal.
+ *
+ * [neighbors] returns the steps out of a state as `next to cost` pairs, with costs of zero or more. States
+ * are as in [bfs], so a state that is itself a collection needs a named argument, `aStar(start = robots, ...)`.
+ *
+ * [estimate] is called once for every reached state. If no step lowers the estimate by more than the cost of
+ * the step, [isGoal] and [neighbors] are called at most once for a state, and the search is
+ * O((V + E) log(V + E)) for V reached states and E steps out of them. Otherwise [isGoal] and [neighbors] may be
+ * called many times for a state, and the bound does not hold.
+ *
+ * @throws IllegalArgumentException if [neighbors] returns a negative cost or [estimate] returns a negative number
+ * @throws ArithmeticException if no goal is found and the cheapest cost of a reachable state exceeds [Int.MAX_VALUE]
+ *
+ * @sample samples.GraphSamples.aStarOverStates
+ *
+ * @see dijkstra
+ */
+public fun <S> aStar(
+    start: S,
+    isGoal: (state: S) -> Boolean,
+    estimate: (state: S) -> Int,
+    neighbors: (state: S) -> Iterable<Pair<S, Int>>
+): Int? = aStar(starts = listOf(start), isGoal = isGoal, estimate = estimate, neighbors = neighbors)
+
+/**
+ * [A* search](https://en.wikipedia.org/wiki/A%2A_search_algorithm) from all of [starts] at once, each at 0:
+ * like [aStar] from a single start, but the cost is the cheapest from any of them. A repeated start counts
+ * once, and no starts give `null`. A collection of starts fits both overloads, so name the argument:
+ * `aStar(starts = sources, ...)`.
+ *
+ * @throws IllegalArgumentException if [neighbors] returns a negative cost or [estimate] returns a negative number
+ * @throws ArithmeticException if no goal is found and the cheapest cost of a reachable state exceeds [Int.MAX_VALUE]
+ *
+ * @sample samples.GraphSamples.aStarFromSeveralStarts
+ *
+ * @see dijkstra
+ */
+public fun <S> aStar(
+    starts: Iterable<S>,
+    isGoal: (state: S) -> Boolean,
+    estimate: (state: S) -> Int,
+    neighbors: (state: S) -> Iterable<Pair<S, Int>>
+): Int? {
+    // Not a map of costs as in dijkstra: a node is the value of the map and the entry of the heap, so estimate
+    // is called once for a state and a replaced entry is known without a lookup.
+    val nodes = HashMap<S, Node<S>>()
+    val heap = Heap<Node<S>>(byPriority)
+    var overflowed: MutableSet<S>? = null
+    for (start in starts) {
+        if (start !in nodes) {
+            val node = Node(start, 0, estimate(start))
+            nodes[start] = node
+            heap.push(node)
+        }
+    }
+    // The node to take next, when it is known without the heap. Taking it without a push and a pop made searches
+    // about 10% faster on the JVM. No node of the heap is before front ?: node. A new node is pushed only if it is
+    // after front ?: node. Otherwise it becomes front, and the old front, which is not before it, is pushed.
+    var front: Node<S>? = null
+    while (true) {
+        val node = front ?: heap.popOrNull() ?: break
+        front = null
+        if (node.replaced) continue
+        val state = node.state
+        val cost = node.cost
+        if (isGoal(state)) return cost
+        for ((next, step) in neighbors(state)) {
+            require(step >= 0) { "The step from $state to $next has a negative cost: $step" }
+            val candidate = cost + step
+            val known = nodes[next]
+            // A negative sum of non-negative terms is an overflow. It is an error only if no other path reaches next
+            // and no goal is found.
+            if (candidate < 0) {
+                if (known == null) overflowed = (overflowed ?: mutableSetOf()).apply { add(next) }
+            } else if (known == null || candidate < known.cost) {
+                known?.replaced = true
+                val improved = Node(next, candidate, known?.estimate ?: estimate(next))
+                nodes[next] = improved
+                if (byPriority.compare(improved, front ?: node) > 0) {
+                    heap.push(improved)
+                } else {
+                    front?.let { heap.push(it) }
+                    front = improved
+                }
+            }
+        }
+    }
+    overflowed?.forEach { if (it !in nodes) throw ArithmeticException("The cost of $it exceeds Int.MAX_VALUE") }
+    return null
+}
+
 private class Entry<S>(val cost: Int, val state: S)
 
 private val byCost = Comparator<Entry<*>> { a, b -> a.cost.compareTo(b.cost) }
@@ -211,3 +313,19 @@ private val byCost = Comparator<Entry<*>> { a, b -> a.cost.compareTo(b.cost) }
 private class LongEntry<S>(val cost: Long, val state: S)
 
 private val byLongCost = Comparator<LongEntry<*>> { a, b -> a.cost.compareTo(b.cost) }
+
+private class Node<S>(val state: S, val cost: Int, val estimate: Int) {
+    init {
+        require(estimate >= 0) { "The estimate of $state is negative: $estimate" }
+    }
+
+    // Shifted by Int.MIN_VALUE, a sum of two non-negative Ints cannot overflow and keeps the order of the true sums.
+    val priority = Int.MIN_VALUE + cost + estimate
+    var replaced = false
+}
+
+// Of two nodes with the same priority, the one with the larger cost goes first, because it has the smaller estimate.
+// With the Manhattan distance on an open grid many cells have the same priority, and the search then follows one path.
+private val byPriority = Comparator<Node<*>> { a, b ->
+    if (a.priority != b.priority) a.priority.compareTo(b.priority) else b.cost.compareTo(a.cost)
+}

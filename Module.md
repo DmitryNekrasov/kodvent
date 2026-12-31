@@ -1,6 +1,6 @@
 # Module kodvent
 
-Kodvent is a Kotlin Multiplatform library for [Advent of Code](https://adventofcode.com/) and competitive programming. It has grids, breadth-first search and Dijkstra's algorithm, a heap, a disjoint set union, a segment tree and an enumerator, binary and ternary search, and functions for parsing the input, number theory, string matching and counting, and for finding the k largest or smallest elements. All of it is common Kotlin with no dependencies, so it works on JVM, JS, Wasm and Native.
+Kodvent is a Kotlin Multiplatform library for [Advent of Code](https://adventofcode.com/) and competitive programming. It has grids, breadth-first search, Dijkstra's algorithm and A* search, a heap, a disjoint set union, a segment tree and an enumerator, binary and ternary search, and functions for parsing the input, number theory, string matching and counting, and for finding the k largest or smallest elements. All of it is common Kotlin with no dependencies, so it works on JVM, JS, Wasm and Native.
 
 A solution of a puzzle usually starts with code that is not about the puzzle: bounds checks around a map, a table of 4 offsets, a queue for a search, a priority queue, which common Kotlin does not have. With kodvent this code is already written and tested, and the solution keeps only the logic of the puzzle. The sections below describe each package with examples. For grids, [bfs][kodvent.graph.bfs] and [dijkstra][kodvent.graph.dijkstra] they also show real solutions from Advent of Code, as they were written without the library and as they look with it.
 
@@ -152,7 +152,9 @@ The loop over the 3 x 3 square with its bounds test is now [neighbors8][kodvent.
 
 ## Graph search
 
-The [kodvent.graph] package has [bfs][kodvent.graph.bfs], [dijkstra][kodvent.graph.dijkstra] and [dijkstraLong][kodvent.graph.dijkstraLong], which is `dijkstra` with `Long` costs. They search over states of any kind: a `Position`, a data class, a pair, a number, anything with stable `equals` and `hashCode`. An array does not fit, because it is compared by identity. There is no graph to build. A lambda returns the neighbors of a state, and for `dijkstra` it returns every neighbor with the cost of the step. The result is a map from every state that can be reached to its distance from the start, so a state that cannot be reached is not in the map. With `maxDistance`, `bfs` also leaves out the states farther than that many steps.
+The [kodvent.graph] package has [bfs][kodvent.graph.bfs], [dijkstra][kodvent.graph.dijkstra], [dijkstraLong][kodvent.graph.dijkstraLong], which is `dijkstra` with `Long` costs, and [aStar][kodvent.graph.aStar], which searches for a goal. They search over states of any kind: a `Position`, a data class, a pair, a number, anything with stable `equals` and `hashCode`. An array does not fit, because it is compared by identity. There is no graph to build. A lambda returns the neighbors of a state, and for `dijkstra` and `aStar` it returns every neighbor with the cost of the step. Except for `aStar`, the result is a map from every state that can be reached to its distance from the start, so a state that cannot be reached is not in the map. With `maxDistance`, `bfs` also leaves out the states farther than that many steps.
+
+`aStar` returns one number: the cost of the cheapest path from the start to a goal, or `null` if no goal can be reached. A goal is any state for which `isGoal` returns `true`. The search stops at the cheapest goal, so it does not have to visit every state. `estimate` returns a number that is never above the real cost from a state to a goal, and the states with the least cost plus estimate are tried first. With `estimate = { 0 }` it is `dijkstra` that stops at a goal. To return `null` the search has to visit every state that can be reached.
 
 ```kotlin
 import kodvent.graph.*
@@ -179,11 +181,18 @@ val costs = dijkstra(0) { vertex -> edges[vertex] }
 
 // longEdges: List<List<Pair<Int, Long>>>, because the cheapest costs may not fit in an Int
 val longCosts = dijkstraLong(0) { vertex -> longEdges[vertex] }
+
+// Only the cost to end, or null. The Manhattan distance is never above the real number of steps
+val toEnd = aStar(start, isGoal = { it == end }, estimate = { it.manhattanDistanceTo(end) }) { p ->
+    maze.neighbors(p).filter { maze[it] != '#' }.map { it to 1 }
+}
 ```
 
-With a lambda that does not give the type of its parameter, a collection of starts also fits the overloads with a single start, so name the argument `starts =`.
+With a lambda that does not give the type of its parameter, a collection of starts also fits the overloads with a single start, so name the argument `starts =`. For the same reason a single state that is itself a collection needs `start =`, as in `aStar(start = robots, ...)`.
 
 With `dijkstraLong` an `Int` cost is not converted, so write `cost.toLong()`. A literal needs the suffix `L` in a receiver, as in `dijkstraLong(start) { listOf(next to 1L).filter { ... } }`, and in a variable or a function without a declared type.
+
+With `aStar` an estimate that is too high is not detected, and the result may then be greater than the cheapest cost. The Manhattan distance fits when a step moves 1 cell up, right, down or left and costs at least 1. If a step of cost 1 is diagonal or moves several cells, it can be too high. When one step moves several robots and all of them have to arrive, use the largest of their distances, because their sum can be too high. `estimate` is also called for states from which no goal can be reached. For such a state any number of zero or more is correct, for example `toNearestExit[it] ?: Int.MAX_VALUE`.
 
 A state does not have to be a cell. In [Factory](https://adventofcode.com/2025/day/10), day 10 of 2025, a machine has lights and buttons, and a button toggles some of the lights. Part 1 asks for the fewest presses that turn the lights from all off into a given pattern. A state is the set of lights that are on, kept as a bitmask. Without kodvent ([the original solution](https://github.com/DmitryNekrasov/AoC-2025/blob/247c7eeb1d5402221498fb397ce649527d125446/src/main/kotlin/day10/Day10.kt#L23-L40)):
 
@@ -492,7 +501,7 @@ val numbers = input.sections().map { section -> section.flatMap { it.ints() } }
 
 The [kodvent.datastructures] package has a heap, a disjoint set union, a segment tree and an enumerator.
 
-[Heap][kodvent.datastructures.Heap] is a binary heap with any comparator, and the smallest element by the comparator is on top. A search for shortest paths does not need it directly, because `dijkstra` already runs on it.
+[Heap][kodvent.datastructures.Heap] is a binary heap with any comparator, and the smallest element by the comparator is on top. A search for shortest paths does not need it directly, because `dijkstra` and `aStar` already run on it.
 
 ```kotlin
 import kodvent.datastructures.*
@@ -710,7 +719,7 @@ A [Heap] with any comparator, a [DisjointSetUnion] with path compression and uni
 
 # Package kodvent.graph
 
-Shortest paths over states of any kind, where a lambda returns the neighbors of a state. [bfs] counts steps, [dijkstra] sums the costs of steps and [dijkstraLong] sums `Long` costs, from one start or from several.
+Shortest paths over states of any kind, where a lambda returns the neighbors of a state. [bfs] counts steps, [dijkstra] sums the costs of steps, [dijkstraLong] sums `Long` costs, and [aStar] returns the cheapest cost to a goal, from one start or from several.
 
 # Package kodvent.grid
 

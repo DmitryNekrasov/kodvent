@@ -64,6 +64,8 @@ public final class kodvent/datastructures/SegmentTree {
 }
 
 public final class kodvent/graph/SearchKt {
+	public static final fun aStar (Ljava/lang/Iterable;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)Ljava/lang/Integer;
+	public static final fun aStar (Ljava/lang/Object;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)Ljava/lang/Integer;
 	public static final fun bfs (Ljava/lang/Iterable;ILkotlin/jvm/functions/Function1;)Ljava/util/Map;
 	public static final fun bfs (Ljava/lang/Iterable;Lkotlin/jvm/functions/Function1;)Ljava/util/Map;
 	public static final fun bfs (Ljava/lang/Object;ILkotlin/jvm/functions/Function1;)Ljava/util/Map;

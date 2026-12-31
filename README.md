@@ -57,7 +57,7 @@ These are 16 lines of code, and the solution without the library takes 108. The 
 | Feature | Package | What you get | Complexity |
 |---------|---------|-------------|------------|
 | **Grid** | `kodvent.grid` | `Grid` / `MutableGrid` addressed by `Position(x, y)` or `grid[x, y]`, `Direction` and `Direction8`, `toGrid()` parsing, `neighbors`, `ray`, rotation, wrap-around | $O(1)$ cell access |
-| **Graph Search** | `kodvent.graph` | `bfs` and `dijkstra` over any state with a `neighbors` lambda, from one start or several, giving the distance to every reachable state or, for `bfs`, to every state within `maxDistance` steps, and `dijkstraLong` for costs beyond `Int` | $O(V + E)$ and $O((V + E) \log (V + E))$ |
+| **Graph Search** | `kodvent.graph` | `bfs` and `dijkstra` over any state with a `neighbors` lambda, from one start or several, giving the distance to every reachable state or, for `bfs`, to every state within `maxDistance` steps, `dijkstraLong` for costs beyond `Int`, and `aStar` for the cheapest cost to a goal, with an estimate of the cost that is left | $O(V + E)$ and $O((V + E) \log (V + E))$ |
 | **Input** | `kodvent.input` | `sections()` splits the input lines at the empty ones, `ints()` and `longs()` return every integer of a line, whatever stands between them, negative ones included | $O(n)$ |
 | **Heap** | `kodvent.datastructures` | Binary min-heap with any `Comparator`: `push`, `pop`, `peek`, `replace`, `…OrNull` variants, `toHeap()` in $O(n)$ | $O(\log n)$ push/pop |
 | **Disjoint Set Union** | `kodvent.datastructures` | `find`, `union`, `connected`, `count` with path compression + union by rank, `isolate` in $O(n)$ | $O(\alpha(n))$ amortized |
@@ -69,6 +69,8 @@ These are 16 lines of code, and the solution without the library takes 108. The 
 | **String Algorithms** | `kodvent.strings` | KMP prefix function, `allIndicesOf` for pattern matching, generic sequence support | $O(n + m)$ |
 | **Counting** | `kodvent.collections` | `counts()` returns how many times each element of a collection or each character of a string occurs, `MutableMap<T, Int>.increment` / `decrement` change one count | $O(n)$ and $O(1)$ on average |
 | **Largest and Smallest** | `kodvent.collections` | `kLargest(k)` and `kSmallest(k)` with `…By` and `…With` variants return the k largest or smallest elements of a collection without sorting all of them | $O(n \log k)$ |
+
+`aStar` is not released yet, it will be available in the next version.
 
 For full API details and parameter descriptions, see the [KDoc reference](https://dmitrynekrasov.github.io/kodvent/).
 
@@ -145,6 +147,7 @@ val walls = grid.neighbors8(start).count { grid[it] == '#' }
 // Shortest paths over any kind of state
 val steps = bfs(start) { p -> grid.neighbors(p).filter { grid[it] != '#' } }
 val costs = dijkstra(0) { vertex -> edges[vertex] }  // edges[vertex]: pairs of next vertex to cost
+val toGoal = aStar(0, isGoal = { it == 2 }, estimate = { 0 }) { edges[it] }  // stops at vertex 2
 
 // The sections of the input and the numbers of a line
 val (rules, updates) = input.sections()  // 2 parts with an empty line between them

@@ -10,8 +10,10 @@ import kotlin.math.floor
 import kotlin.math.truncate
 
 /**
- * Below 2^53 in magnitude the number is [small]: a [Double] is exact there and, unlike a [Long], fast on JS. Beyond
- * that [small] is NaN, which fails every comparison, and [large] has the base 2^15 digits, lowest first.
+ * Below 2^53 in magnitude the number is [small], an exact [Double]. Beyond that [small] is NaN, which fails every
+ * comparison, and [large] has the base 2^15 digits, lowest first. With digits only, a search over the free unknowns
+ * was 2 to 4 times slower. With a [Long] as [small] it was 1.3 times slower on Kotlin/JS, where a Long is an object,
+ * and as fast on the JVM.
  */
 internal class BigInt private constructor(
     private val small: Double,

@@ -13,6 +13,9 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertNotEquals
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
+import kotlin.time.Duration.Companion.seconds
+import kotlin.time.measureTimedValue
 
 class LinearSystemTest {
 
@@ -296,11 +299,16 @@ class LinearSystemTest {
         val n = 400
         val sum = (0..n).map { it to 1 } to n * (n + 1) / 2
         val differences = (1..n).map { listOf(0 to 1, it to -1) to -it }
+        // The same from both ends, so that the last equation is as slow a pivot row as the first one.
+        // x0 = 0 makes the right choice 9 times faster on Native.
+        val equations = listOf(sum) + differences + (listOf(0 to 1) to 0) + differences.reversed() + sum
 
-        // The long equation is the first and the last one, so that taking either as the pivot row is slow
-        val solution = solveLinearSystem(listOf(sum) + differences + sum)!!
+        // With the first, the last or the longest equation as the pivot row, this takes 1 to 3 seconds on the JVM
+        // and 7 to 80 seconds on the other targets, instead of at most 0.1 seconds.
+        val (solution, elapsed) = measureTimedValue { solveLinearSystem(equations)!! }
 
         assertEquals(List(n + 1) { it.toLong() }, List(n + 1) { solution.getValue(it).toLong() })
+        assertTrue(elapsed < 1.seconds)
     }
 
     @Test
@@ -428,6 +436,7 @@ class LinearSystemTest {
 
         assertEquals(-7.0 / 3, number(-7, 3).toDouble())
         assertEquals(limit.toDouble(), number(limit + 1).toDouble())
+        assertEquals(1.0, number(limit + 2, limit + 1).toDouble())
         assertEquals(limit + 4.0, number(limit + 3).toDouble())
         assertEquals(-(limit + 4.0), number(-(4 * limit + 13), 4).toDouble())
         assertEquals(0L, number(0, -5).toDouble().toRawBits())

@@ -663,7 +663,7 @@ solution.getValue("a").toLongOrNull()  // null, because 13/2 is not a whole numb
 solution.values.all { it.unknowns.isEmpty() }  // true, because there is exactly one solution
 ```
 
-If there are several solutions, some unknowns are free, as late in the result as possible, and the others are numbers or expressions in them. `unknowns` are the free unknowns of an expression, and `at` puts numbers in their place. There is no arithmetic on expressions, so for a sum of unknowns add one more unknown with its own equation, like `m` above. A puzzle that asks for the smallest solution needs a search over the free unknowns only. If there are several of them, a choice is a map, as in `at { choice.getValue(it) }`. The search is faster if it drops a choice at the first number that is a fraction or negative.
+If there are several solutions, some unknowns are free, as late in the result as possible, and the others are numbers or expressions in them. `unknowns` are the free unknowns of an expression, and `at` puts numbers in their place. There is no arithmetic on expressions, so for a sum of unknowns add one more unknown with its own equation, like `m` above. If the system has free unknowns, mention the new one first, as `listOf("s" to 0) to 0` at the beginning does, or it can become free itself. A puzzle that asks for the smallest solution needs a search over the free unknowns only. If there are several of them, a choice is a map, as in `at { choice.getValue(it) }`. The search is faster if it drops a choice at the first number that is a fraction or negative.
 
 ```kotlin
 // x + y + z = 10 and y - z = 2

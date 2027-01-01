@@ -165,7 +165,7 @@ val root = partitionPoint(0, 100) { i: Int -> i * i < 50 }  // 8
 val divisor = gcd(48, 18)  // 6
 val power = 2L.pow(100, 1_000_000_007)  // 976371285
 val equations = listOf(listOf("x" to 1, "y" to 1) to 5, listOf("x" to 2) to 6)  // x + y = 5, 2x = 6
-val x = solveLinearSystem(equations)!!.getValue("x").toInt()  // 3
+val solution = solveLinearSystem(equations)!!  // solution.getValue("x").toInt() is 3
 val found = "ababcababa".allIndicesOf("aba")  // [0, 5, 7]
 val counts = listOf(3, 1, 3, 2, 3).counts()  // {3=3, 1=1, 2=1}
 val (max, secondMax) = listOf(5, 1, 9, 4, 8).kLargest(2)  // 9 and 8

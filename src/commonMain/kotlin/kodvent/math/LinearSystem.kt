@@ -72,9 +72,10 @@ public fun <K> solveLinearSystem(equations: Iterable<LinearEquation<K>>): Map<K,
  * An unknown is a column. If the input lists the numbers of one unknown together, such as the moves of one button
  * in x and y, these lists are the columns, and the matrix has to be transposed.
  *
- * The result is a list with the expression of every column at its index, so there is exactly one solution if
- * `solution.all { it.unknowns.isEmpty() }`. The [unknowns][LinearExpression.unknowns] of an expression are column
- * indices: `5 - 2*[1]` is 5 minus 2 times the unknown of the column 1.
+ * The result is a list with the expression of every column at its index, or `null` if the equations have no
+ * solution. There is exactly one solution if `solution.all { it.unknowns.isEmpty() }`. The
+ * [unknowns][LinearExpression.unknowns] of an expression are column indices: `5 - 2*[1]` is 5 minus 2 times the
+ * unknown of the column 1. O(n m r) for n rows, m columns and rank r, on numbers that can grow with r.
  *
  * @throws IllegalArgumentException if the inner lists have different sizes, if the number of [constants] is not the
  * number of inner lists, or if a coefficient or a constant is not whole, does not fit in a [Long] or is not of a basic
@@ -105,7 +106,7 @@ public typealias LinearEquation<K> = Pair<List<Pair<K, Number>>, Number>
  *
  * Two expressions are equal if they have the same number and the same multiples of the same unknowns. The text is
  * `3` or `-7/3` for a number, `1*z` for a free unknown `z`, and `5 - 2*z + 1/2*w` for an expression with 2 free
- * unknowns. An unknown that is a number is in brackets, as in `5 - 2*[1]`. Only the text shows every fraction
+ * unknowns. An unknown that is a [Number] is in brackets, as in `5 - 2*[1]`. Only the text shows every fraction
  * exactly.
  *
  * @sample samples.LinearSystemSamples.basicUsage
@@ -237,7 +238,7 @@ private fun reduce(rows: List<Row>, columns: Int): Map<Int, Row>? {
     val echelon = mutableListOf<Row>()
     for (column in 0..<columns) {
         val candidates = open.remove(column) ?: continue
-        // A long row fills up the others: with the first row, a system of 402 equations took about 20 times longer.
+        // A long row fills up the others: with the first row, a system of 803 equations took about 800 times longer.
         val row = candidates.minBy { it.size }
         for (other in candidates) {
             if (other === row) continue

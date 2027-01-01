@@ -1,6 +1,6 @@
 # Module kodvent
 
-Kodvent is a Kotlin Multiplatform library for [Advent of Code](https://adventofcode.com/) and competitive programming. It has grids, breadth-first search, Dijkstra's algorithm and A* search, a heap, a disjoint set union, a segment tree and an enumerator, binary and ternary search, and functions for parsing the input, number theory, string matching and counting, and for finding the k largest or smallest elements. All of it is common Kotlin with no dependencies, so it works on JVM, JS, Wasm and Native.
+Kodvent is a Kotlin Multiplatform library for [Advent of Code](https://adventofcode.com/) and competitive programming. It has grids, breadth-first search, Dijkstra's algorithm and A* search, a heap, a disjoint set union, a segment tree and an enumerator, binary and ternary search, and functions for parsing the input, number theory, systems of linear equations, string matching and counting, and for finding the k largest or smallest elements. All of it is common Kotlin with no dependencies, so it works on JVM, JS, Wasm and Native.
 
 A solution of a puzzle usually starts with code that is not about the puzzle: bounds checks around a map, a table of 4 offsets, a queue for a search, a priority queue, which common Kotlin does not have. With kodvent this code is already written and tested, and the solution keeps only the logic of the puzzle. The sections below describe each package with examples. For grids, [bfs][kodvent.graph.bfs] and [dijkstra][kodvent.graph.dijkstra] they also show real solutions from Advent of Code, as they were written without the library and as they look with it.
 
@@ -622,7 +622,7 @@ val x = ternarySearch(0.0, 20.0) { x -> x * (20.0 - x) }
 
 ## Math
 
-The [kodvent.math] package has functions for number theory.
+The [kodvent.math] package has functions for number theory and a solver of systems of linear equations.
 
 ```kotlin
 import kodvent.math.*
@@ -644,6 +644,56 @@ val big = 2L.pow(100L, modulo)  // 976371285
 // A squared distance
 // dx, dy: Long, because their squares may not fit in an Int
 val distanceSquared = dx.sqr() + dy.sqr()
+```
+
+[solveLinearSystem][kodvent.math.solveLinearSystem] solves equations by Gaussian elimination. An equation is a list of terms, paired with a constant. A term is an unknown, paired with its coefficient, and an unknown is any value: a name, a position, a number. The elimination is exact and cannot overflow. The result is `null` if the equations have no solution. Otherwise it has a [LinearExpression][kodvent.math.LinearExpression] for every unknown, which `toInt`, `toLong` and `toLongOrNull` read as a whole number, and `toDouble` as the nearest `Double`. For a fraction `toLongOrNull` returns `null`, and `toInt` and `toLong` throw `ArithmeticException`. All 4 throw `NoSuchElementException` for a value that the equations do not determine.
+
+```kotlin
+// a + b = 10, a - b = 3, and m is halfway between a and b
+val equations = listOf(
+    listOf("a" to 1, "b" to 1) to 10,
+    listOf("a" to 1, "b" to -1) to 3,
+    listOf("m" to 2, "a" to -1, "b" to -1) to 0,
+)
+val solution = solveLinearSystem(equations)!!  // {a=13/2, b=7/2, m=5}
+
+solution.getValue("m").toInt()  // 5
+solution.getValue("a").toDouble()  // 6.5
+solution.getValue("a").toLongOrNull()  // null, because 13/2 is not a whole number
+solution.values.all { it.unknowns.isEmpty() }  // true, because there is exactly one solution
+```
+
+If there are several solutions, some unknowns are free, as late in the result as possible, and the others are numbers or expressions in them. `unknowns` are the free unknowns of an expression, and `at` puts numbers in their place. There is no arithmetic on expressions, so for a sum of unknowns add one more unknown with its own equation, like `m` above. A puzzle that asks for the smallest solution needs a search over the free unknowns only. If there are several of them, a choice is a map, as in `at { choice.getValue(it) }`. The search is faster if it drops a choice at the first number that is a fraction or negative.
+
+```kotlin
+// x + y + z = 10 and y - z = 2
+val equations = listOf(listOf("x" to 1, "y" to 1, "z" to 1) to 10, listOf("y" to 1, "z" to -1) to 2)
+val solution = solveLinearSystem(equations)!!  // {x=8 - 2*z, y=2 + 1*z, z=1*z}
+
+val x = solution.getValue("x")
+x.unknowns  // [z]
+x.at { 3 }.toInt()  // 2, the value of x for z = 3
+
+// To make y free, mention the others before it
+val order = listOf("x" to 0, "z" to 0) to 0
+solveLinearSystem(listOf(order) + equations)  // {x=12 - 2*y, z=-2 + 1*y, y=1*y}
+
+// x, y and z for a choice of z, or null at the first one that is a fraction or negative
+fun numbers(z: Int): List<Long>? = solution.values.map { value ->
+    value.at { z }.toLongOrNull()?.takeIf { it >= 0 } ?: return null
+}
+// Every solution in whole numbers that are not negative: their sum is 10, so z is at most 10
+val solutions = (0..10).mapNotNull(::numbers)  // 5 solutions, for z from 0 to 4
+```
+
+The coefficients can also be a matrix. Every inner list is one equation, so a column is an unknown: if the input lists the numbers of one unknown together, transpose them first. The result is then a list with an expression for every column, and its unknowns are column indices.
+
+```kotlin
+// 2x + 3y = 12 and x - y = 1
+val (x, y) = solveLinearSystem(matrix = listOf(listOf(2, 3), listOf(1, -1)), constants = listOf(12, 1))!!
+
+x.toInt()  // 3
+y.toInt()  // 2
 ```
 
 ## Strings
@@ -731,7 +781,7 @@ Rectangular grids for puzzle maps: a read-only [Grid] and a [MutableGrid], whose
 
 # Package kodvent.math
 
-[gcd] and [lcm], [pow] by binary exponentiation, also by a modulo, and [sqr].
+[gcd] and [lcm], [pow] by binary exponentiation, also by a modulo, [sqr], and [solveLinearSystem], which solves a system of linear equations exactly and returns a [LinearExpression] for every unknown. The equations are lists of terms or the rows of a matrix.
 
 # Package kodvent.search
 

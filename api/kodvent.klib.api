@@ -114,6 +114,20 @@ final class <#A: kotlin/Any?> kodvent.datastructures/Heap { // kodvent.datastruc
     final fun toString(): kotlin/String // kodvent.datastructures/Heap.toString|toString(){}[0]
 }
 
+final class <#A: kotlin/Any?> kodvent.math/LinearExpression { // kodvent.math/LinearExpression|null[0]
+    final val unknowns // kodvent.math/LinearExpression.unknowns|{}unknowns[0]
+        final fun <get-unknowns>(): kotlin.collections/Set<#A> // kodvent.math/LinearExpression.unknowns.<get-unknowns>|<get-unknowns>(){}[0]
+
+    final fun at(kotlin/Function1<#A, kotlin/Number>): kodvent.math/LinearExpression<#A> // kodvent.math/LinearExpression.at|at(kotlin.Function1<1:0,kotlin.Number>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // kodvent.math/LinearExpression.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // kodvent.math/LinearExpression.hashCode|hashCode(){}[0]
+    final fun toDouble(): kotlin/Double // kodvent.math/LinearExpression.toDouble|toDouble(){}[0]
+    final fun toInt(): kotlin/Int // kodvent.math/LinearExpression.toInt|toInt(){}[0]
+    final fun toLong(): kotlin/Long // kodvent.math/LinearExpression.toLong|toLong(){}[0]
+    final fun toLongOrNull(): kotlin/Long? // kodvent.math/LinearExpression.toLongOrNull|toLongOrNull(){}[0]
+    final fun toString(): kotlin/String // kodvent.math/LinearExpression.toString|toString(){}[0]
+}
+
 final class kodvent.datastructures/DisjointSetUnion { // kodvent.datastructures/DisjointSetUnion|null[0]
     constructor <init>(kotlin/Int) // kodvent.datastructures/DisjointSetUnion.<init>|<init>(kotlin.Int){}[0]
 
@@ -200,6 +214,7 @@ final fun <#A: kotlin/Any?> kodvent.grid/Grid(kotlin/Int, kotlin/Int, kotlin/Fun
 final fun <#A: kotlin/Any?> kodvent.grid/MutableGrid(kotlin/Int, kotlin/Int, kotlin/Function1<kodvent.grid/Position, #A>): kodvent.grid/MutableGrid<#A> // kodvent.grid/MutableGrid|MutableGrid(kotlin.Int;kotlin.Int;kotlin.Function1<kodvent.grid.Position,0:0>){0§<kotlin.Any?>}[0]
 final fun <#A: kotlin/Any?> kodvent.grid/gridOfCells(kotlin/Int, kotlin/Int, kotlin.collections/MutableList<#A>): kodvent.grid/Grid<#A> // kodvent.grid/gridOfCells|gridOfCells(kotlin.Int;kotlin.Int;kotlin.collections.MutableList<0:0>){0§<kotlin.Any?>}[0]
 final fun <#A: kotlin/Any?> kodvent.grid/mutableGridOfCells(kotlin/Int, kotlin/Int, kotlin.collections/MutableList<#A>): kodvent.grid/MutableGrid<#A> // kodvent.grid/mutableGridOfCells|mutableGridOfCells(kotlin.Int;kotlin.Int;kotlin.collections.MutableList<0:0>){0§<kotlin.Any?>}[0]
+final fun <#A: kotlin/Any?> kodvent.math/solveLinearSystem(kotlin.collections/Iterable<kotlin/Pair<kotlin.collections/List<kotlin/Pair<#A, kotlin/Number>>, kotlin/Number>>): kotlin.collections/Map<#A, kodvent.math/LinearExpression<#A>>? // kodvent.math/solveLinearSystem|solveLinearSystem(kotlin.collections.Iterable<kotlin.Pair<kotlin.collections.List<kotlin.Pair<0:0,kotlin.Number>>,kotlin.Number>>){0§<kotlin.Any?>}[0]
 final fun <#A: kotlin/Comparable<#A>> (kotlin.collections/Iterable<#A>).kodvent.collections/kLargest(kotlin/Int): kotlin.collections/List<#A> // kodvent.collections/kLargest|kLargest@kotlin.collections.Iterable<0:0>(kotlin.Int){0§<kotlin.Comparable<0:0>>}[0]
 final fun <#A: kotlin/Comparable<#A>> (kotlin.collections/Iterable<#A>).kodvent.collections/kSmallest(kotlin/Int): kotlin.collections/List<#A> // kodvent.collections/kSmallest|kSmallest@kotlin.collections.Iterable<0:0>(kotlin.Int){0§<kotlin.Comparable<0:0>>}[0]
 final fun <#A: kotlin/Comparable<#A>> (kotlin.collections/Iterable<#A>).kodvent.datastructures/toHeap(): kodvent.datastructures/Heap<#A> // kodvent.datastructures/toHeap|toHeap@kotlin.collections.Iterable<0:0>(){0§<kotlin.Comparable<0:0>>}[0]
@@ -210,6 +225,7 @@ final fun kodvent.math/gcd(kotlin/Int, kotlin/Int): kotlin/Int // kodvent.math/g
 final fun kodvent.math/gcd(kotlin/Long, kotlin/Long): kotlin/Long // kodvent.math/gcd|gcd(kotlin.Long;kotlin.Long){}[0]
 final fun kodvent.math/lcm(kotlin/Int, kotlin/Int): kotlin/Int // kodvent.math/lcm|lcm(kotlin.Int;kotlin.Int){}[0]
 final fun kodvent.math/lcm(kotlin/Long, kotlin/Long): kotlin/Long // kodvent.math/lcm|lcm(kotlin.Long;kotlin.Long){}[0]
+final fun kodvent.math/solveLinearSystem(kotlin.collections/List<kotlin.collections/List<kotlin/Number>>, kotlin.collections/List<kotlin/Number>): kotlin.collections/List<kodvent.math/LinearExpression<kotlin/Int>>? // kodvent.math/solveLinearSystem|solveLinearSystem(kotlin.collections.List<kotlin.collections.List<kotlin.Number>>;kotlin.collections.List<kotlin.Number>){}[0]
 final inline fun <#A: kotlin/Any?, #B: kotlin/Any?> (kodvent.grid/Grid<#A>).kodvent.grid/map(kotlin/Function1<#A, #B>): kodvent.grid/Grid<#B> // kodvent.grid/map|map@kodvent.grid.Grid<0:0>(kotlin.Function1<0:0,0:1>){0§<kotlin.Any?>;1§<kotlin.Any?>}[0]
 final inline fun <#A: kotlin/Any?, #B: kotlin/Any?> (kodvent.grid/Grid<#A>).kodvent.grid/mapIndexed(kotlin/Function2<kodvent.grid/Position, #A, #B>): kodvent.grid/Grid<#B> // kodvent.grid/mapIndexed|mapIndexed@kodvent.grid.Grid<0:0>(kotlin.Function2<kodvent.grid.Position,0:0,0:1>){0§<kotlin.Any?>;1§<kotlin.Any?>}[0]
 final inline fun <#A: kotlin/Any?, #B: kotlin/Comparable<#B>> (kotlin.collections/Iterable<#A>).kodvent.collections/kLargestBy(kotlin/Int, crossinline kotlin/Function1<#A, #B>): kotlin.collections/List<#A> // kodvent.collections/kLargestBy|kLargestBy@kotlin.collections.Iterable<0:0>(kotlin.Int;kotlin.Function1<0:0,0:1>){0§<kotlin.Any?>;1§<kotlin.Comparable<0:1>>}[0]

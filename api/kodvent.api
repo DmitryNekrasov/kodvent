@@ -208,6 +208,23 @@ public final class kodvent/math/FunctionsKt {
 	public static final fun sqr (J)J
 }
 
+public final class kodvent/math/LinearExpression {
+	public final fun at (Lkotlin/jvm/functions/Function1;)Lkodvent/math/LinearExpression;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getUnknowns ()Ljava/util/Set;
+	public fun hashCode ()I
+	public final fun toDouble ()D
+	public final fun toInt ()I
+	public final fun toLong ()J
+	public final fun toLongOrNull ()Ljava/lang/Long;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class kodvent/math/LinearSystemKt {
+	public static final fun solveLinearSystem (Ljava/lang/Iterable;)Ljava/util/Map;
+	public static final fun solveLinearSystem (Ljava/util/List;Ljava/util/List;)Ljava/util/List;
+}
+
 public final class kodvent/search/LowerAndUpperBoundKt {
 	public static final fun lowerBound (Ljava/util/List;IILkotlin/jvm/functions/Function1;)I
 	public static final fun lowerBound (Ljava/util/List;Ljava/lang/Comparable;II)I
